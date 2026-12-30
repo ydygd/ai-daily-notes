@@ -5,3 +5,6 @@
 
 ## 笔记
 - [2026-12-30](notes/2026-12-30.md)：Muse 专学——真人视频/提示词模板/工作流串联热点 + 一条提示词做小游戏跑通实录（成果在 [results/2026-12-30](results/2026-12-30/README.md)）
+
+## 项目
+- [Muse 真人美女独立 IP 视频](projects/muse-ip-video/README.md)：锁建模脸+拆爆款结构，EP01 已完成
