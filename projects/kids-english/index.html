@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="英语乐园">
+<meta name="theme-color" content="#e8f6e3">
+<title>儿童英语学习乐园（本地版）</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{--bg:#e8f6e3;--card:#ffffff;--ink:#23402a;--muted:#5b7a63;--accent:#3d9b4f;--accent2:#ffb703;--soft:#d3eed2;--line:#bfe3c0}
+body[data-skin="ocean"]{--bg:#e0f2fb;--card:#ffffff;--ink:#123a52;--muted:#4d7288;--accent:#1b8ac2;--accent2:#ff9f43;--soft:#cdeefb;--line:#a8dcf2}
+body[data-skin="space"]{--bg:#e9e7fb;--card:#ffffff;--ink:#2c2757;--muted:#625d8f;--accent:#6c5ce7;--accent2:#f6b93b;--soft:#ddd9fb;--line:#c4bdf2}
+body[data-skin="candy"]{--bg:#fdeef4;--card:#ffffff;--ink:#5a2440;--muted:#96617c;--accent:#e5639a;--accent2:#ffb703;--soft:#fbd9e8;--line:#f3bcd4}
+body{margin:0;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--ink)}
+#app{max-width:520px;margin:0 auto;padding:16px 16px 40px;min-height:100vh}
+h1{font-size:30px;margin:8px 0}h2{font-size:22px;margin:18px 0 10px}h3{font-size:18px;margin:14px 0 8px}
+.sub{color:var(--muted);font-size:15px;line-height:1.6}
+.card{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:16px;margin:12px 0}
+.bigbtn{display:block;width:100%;border:0;border-radius:999px;background:var(--accent);color:#fff;font-size:24px;font-weight:700;padding:20px;margin:16px 0;cursor:pointer;box-shadow:0 4px 0 rgba(0,0,0,.15)}
+.bigbtn:active{transform:translateY(2px);box-shadow:none}
+.bigbtn.alt{background:var(--accent2);color:#4a3200}
+.bigbtn:disabled{opacity:.45}
+.btn{display:inline-block;border:2px solid var(--accent);background:var(--card);color:var(--ink);border-radius:999px;font-size:17px;font-weight:600;padding:12px 20px;margin:6px 4px;cursor:pointer}
+.btn.on{background:var(--accent);color:#fff}
+.fox{font-size:96px;text-align:center;line-height:1.2}
+.center{text-align:center}
+.stats{display:flex;gap:8px}.stat{flex:1;background:var(--card);border:2px solid var(--line);border-radius:16px;padding:10px 4px;text-align:center}
+.stat b{font-size:22px;display:block}.stat span{font-size:13px;color:var(--muted)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.theme{text-align:left;background:var(--card);border:2px solid var(--line);border-radius:20px;padding:14px;cursor:pointer;color:var(--ink);width:100%}
+.theme .em{font-size:44px}.theme b{font-size:19px;display:block;margin:6px 0 2px}
+.dots{font-size:15px;letter-spacing:3px;color:var(--accent)}
+.wordgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.wcard{background:var(--card);border:3px solid var(--line);border-radius:20px;padding:14px 8px;text-align:center;cursor:pointer;color:var(--ink);width:100%}
+.wcard .em{font-size:64px;line-height:1.25}.wcard .w{font-size:24px;font-weight:700}.wcard .m{color:var(--muted);font-size:15px}
+.wcard.done{border-color:var(--accent);background:var(--soft)}
+.opt{background:var(--card);border:3px solid var(--line);border-radius:20px;padding:16px 8px;text-align:center;cursor:pointer;color:var(--ink);width:100%;font-size:22px;font-weight:700}
+.opt .em{font-size:72px;line-height:1.3}
+.opt.good{border-color:var(--accent);background:var(--soft)}
+.opt.bad{border-color:var(--accent2);background:#fff6dd}
+.feedback{min-height:34px;text-align:center;font-size:19px;font-weight:700;margin:12px 0}
+.stepbtn{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:var(--card);border:2px solid var(--line);border-radius:18px;padding:16px;margin:10px 0;font-size:19px;font-weight:700;color:var(--ink);cursor:pointer}
+.stepbtn:disabled{opacity:.45}.stepbtn .n{font-size:30px}
+.topbar{display:flex;align-items:center;gap:10px}.back{border:0;background:var(--card);border:2px solid var(--line);border-radius:999px;font-size:17px;padding:10px 16px;cursor:pointer;color:var(--ink)}
+.progress{height:14px;background:var(--soft);border-radius:999px;overflow:hidden;margin:10px 0}
+.progress i{display:block;height:100%;background:var(--accent);border-radius:999px;transition:width .3s}
+.listenem{font-size:130px;text-align:center;line-height:1.35}
+.ctl{display:flex;justify-content:center;gap:10px;align-items:center}
+.ctl button{width:76px;height:76px;border-radius:50%;border:0;background:var(--accent);color:#fff;font-size:30px;cursor:pointer}
+.ctl button.small{width:60px;height:60px;background:var(--card);color:var(--ink);border:2px solid var(--line);font-size:24px}
+input[type=number]{font-size:24px;width:110px;padding:10px;border-radius:12px;border:2px solid var(--line);text-align:center}
+.letter{display:inline-flex;align-items:center;justify-content:center;width:52px;height:60px;border:3px dashed var(--line);border-radius:12px;font-size:30px;font-weight:800;margin:3px;background:var(--card)}
+.letter.filled{border-style:solid;border-color:var(--accent);background:var(--soft)}
+.chips{text-align:center}.chip{font-size:15px;background:var(--soft);border-radius:999px;padding:6px 12px;margin:3px;display:inline-block}
+.small{font-size:13px;color:var(--muted);line-height:1.6}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body data-skin="forest">
+<div id="app"></div>
+<script>
+"use strict";
+/* 词表：按第二版主题清单与选词原则重建（原空间词表明细未导出）。
+   每词：[word, meaning, phonetic, sentence, emoji] */
+var THEMES={
+"4-5":[
+{id:"family",name:"家人问候",en:"My Family",scene:"早上和家人打招呼",em:"👨‍👩‍👧",pattern:"This is my mom.",patternCn:"这是我的妈妈。",words:[
+["mom","妈妈","/mɑːm/","This is my mom.","👩"],["dad","爸爸","/dæd/","This is my dad.","👨"],
+["baby","宝宝","/ˈbeɪbi/","The baby is happy.","👶"],["hello","你好","/həˈloʊ/","Hello! I am here.","👋"],
+["bye","再见","/baɪ/","Bye! See you.","🙋"],["thank you","谢谢","/θæŋk juː/","Thank you, Mom.","🙏"],
+["please","请","/pliːz/","Water, please.","🥺"],["sorry","对不起","/ˈsɑːri/","Sorry, Mom.","😔"]]},
+{id:"body",name:"身体部位",en:"My Body",scene:"洗澡时摸摸身体",em:"🖐️",pattern:"Touch your nose.",patternCn:"摸摸你的鼻子。",words:[
+["eye","眼睛","/aɪ/","Touch your eye.","👁️"],["ear","耳朵","/ɪr/","Touch your ear.","👂"],
+["nose","鼻子","/noʊz/","Touch your nose.","👃"],["mouth","嘴巴","/maʊθ/","Open your mouth.","👄"],
+["hand","手","/hænd/","Wash your hand.","✋"],["foot","脚","/fʊt/","Touch your foot.","🦶"],
+["head","头","/hed/","Touch your head.","😀"],["hair","头发","/her/","Wash your hair.","💇"]]},
+{id:"food",name:"好吃的食物",en:"Yummy Food",scene:"吃早餐啦",em:"🍎",pattern:"I like apples.",patternCn:"我喜欢苹果。",words:[
+["apple","苹果","/ˈæpl/","I like apples.","🍎"],["banana","香蕉","/bəˈnænə/","I like bananas.","🍌"],
+["milk","牛奶","/mɪlk/","I want milk.","🥛"],["egg","鸡蛋","/eɡ/","I eat an egg.","🥚"],
+["cake","蛋糕","/keɪk/","I like cake.","🍰"],["rice","米饭","/raɪs/","I eat rice.","🍚"],
+["water","水","/ˈwɔːtər/","I want water.","💧"],["bread","面包","/bred/","I eat bread.","🍞"]]},
+{id:"toys",name:"玩具和家",en:"Toys & Home",scene:"家里的玩具",em:"🧸",pattern:"This is my ball.",patternCn:"这是我的球。",words:[
+["ball","球","/bɔːl/","This is my ball.","⚽"],["car","小汽车","/kɑːr/","This is my car.","🚗"],
+["doll","娃娃","/dɑːl/","This is my doll.","🪆"],["book","书","/bʊk/","This is my book.","📖"],
+["chair","椅子","/tʃer/","Sit on the chair.","🪑"],["bed","床","/bed/","Go to bed.","🛏️"],
+["door","门","/dɔːr/","Open the door.","🚪"],["cup","杯子","/kʌp/","This is my cup.","☕"]]},
+{id:"nature",name:"自然天气",en:"Nature",scene:"出门看一看",em:"🌳",pattern:"I see the sun.",patternCn:"我看见太阳。",words:[
+["sun","太阳","/sʌn/","I see the sun.","☀️"],["rain","雨","/reɪn/","I see the rain.","🌧️"],
+["cloud","云","/klaʊd/","I see a cloud.","☁️"],["tree","树","/triː/","I see a tree.","🌳"],
+["flower","花","/ˈflaʊər/","I see a flower.","🌸"],["moon","月亮","/muːn/","I see the moon.","🌙"],
+["star","星星","/stɑːr/","I see a star.","⭐"],["snow","雪","/snoʊ/","I see the snow.","❄️"]]},
+{id:"animals",name:"动物朋友",en:"Animals",scene:"身边的动物朋友",em:"🐱",pattern:"I see a cat.",patternCn:"我看见一只猫。",words:[
+["cat","猫","/kæt/","I see a cat.","🐱"],["dog","狗","/dɔːɡ/","I see a dog.","🐶"],
+["bird","鸟","/bɜːrd/","I see a bird.","🐦"],["fish","鱼","/fɪʃ/","I see a fish.","🐟"],
+["rabbit","兔子","/ˈræbɪt/","I see a rabbit.","🐰"],["panda","熊猫","/ˈpændə/","I see a panda.","🐼"],
+["duck","鸭子","/dʌk/","I see a duck.","🦆"],["pig","猪","/pɪɡ/","I see a pig.","🐷"]]},
+{id:"colors",name:"颜色形状",en:"Colors & Shapes",scene:"看见的颜色和形状",em:"🎨",pattern:"I see a red ball.",patternCn:"我看见一个红色的球。",words:[
+["red","红色","/red/","I see red.","🔴"],["blue","蓝色","/bluː/","I see blue.","🔵"],
+["yellow","黄色","/ˈjeloʊ/","I see yellow.","🟡"],["green","绿色","/ɡriːn/","I see green.","🟢"],
+["orange","橙色","/ˈɔːrɪndʒ/","I see orange.","🟠"],["circle","圆形","/ˈsɜːrkl/","I see a circle.","⭕"],
+["square","正方形","/skwer/","I see a square.","🟦"],["heart","爱心","/hɑːrt/","I see a heart.","❤️"]]},
+{id:"numbers",name:"数字乐园",en:"Numbers 1-10",scene:"数一数苹果",em:"🔢",pattern:"How many apples?",patternCn:"有几个苹果？",words:[
+["one","一","/wʌn/","One apple.","1️⃣"],["two","二","/tuː/","Two apples.","2️⃣"],
+["three","三","/θriː/","Three apples.","3️⃣"],["four","四","/fɔːr/","Four apples.","4️⃣"],
+["five","五","/faɪv/","Five apples.","5️⃣"],["six","六","/sɪks/","Six apples.","6️⃣"],
+["seven","七","/ˈsevn/","Seven apples.","7️⃣"],["eight","八","/eɪt/","Eight apples.","8️⃣"],
+["nine","九","/naɪn/","Nine apples.","9️⃣"],["ten","十","/ten/","Ten apples.","🔟"]]}],
+"6-7":[
+{id:"day",name:"日常作息",en:"My Day",scene:"一天的作息",em:"🌅",pattern:"I wake up.",patternCn:"我起床了。",words:[
+["wake up","起床","/weɪk ʌp/","I wake up.","🌅"],["wash hands","洗手","/wɑːʃ hændz/","I wash my hands.","🧼"],
+["brush teeth","刷牙","/brʌʃ tiːθ/","I brush my teeth.","🪥"],["eat","吃饭","/iːt/","I eat rice.","🍽️"],
+["drink","喝水","/drɪŋk/","I drink water.","🥤"],["bath","洗澡","/bæθ/","I take a bath.","🛁"],
+["sleep","睡觉","/sliːp/","I sleep now.","😴"],["good night","晚安","/ɡʊd naɪt/","Good night, Mom.","🌙"]]},
+{id:"clothes",name:"我的衣服",en:"My Clothes",scene:"穿衣服出门",em:"👕",pattern:"This is my hat.",patternCn:"这是我的帽子。",words:[
+["hat","帽子","/hæt/","This is my hat.","🎩"],["shirt","衬衫","/ʃɜːrt/","This is my shirt.","👕"],
+["dress","连衣裙","/dres/","This is my dress.","👗"],["shoes","鞋子","/ʃuːz/","These are my shoes.","👟"],
+["socks","袜子","/sɑːks/","These are my socks.","🧦"],["coat","外套","/koʊt/","This is my coat.","🧥"],
+["pants","裤子","/pænts/","These are my pants.","👖"],["umbrella","雨伞","/ʌmˈbrelə/","This is my umbrella.","☂️"]]},
+{id:"school",name:"学校用品",en:"School Things",scene:"上学啦",em:"🎒",pattern:"This is my bag.",patternCn:"这是我的书包。",words:[
+["book","书","/bʊk/","This is my book.","📚"],["pencil","铅笔","/ˈpensl/","This is my pencil.","✏️"],
+["bag","书包","/bæɡ/","This is my bag.","🎒"],["ruler","尺子","/ˈruːlər/","This is my ruler.","📏"],
+["pen","钢笔","/pen/","This is my pen.","🖊️"],["desk","课桌","/desk/","This is my desk.","🗄️"],
+["teacher","老师","/ˈtiːtʃər/","This is my teacher.","👩‍🏫"],["school","学校","/skuːl/","I go to school.","🏫"]]},
+{id:"actions",name:"听指令做动作",en:"Do It!",scene:"听指令，做动作",em:"🏃",pattern:"Sit down, please.",patternCn:"请坐下。",words:[
+["sit down","坐下","/sɪt daʊn/","Sit down, please.","🪑"],["stand up","站起来","/stænd ʌp/","Stand up, please.","🧍"],
+["come here","过来","/kʌm hɪr/","Come here, please.","👋"],["look","看","/lʊk/","Look at me.","👀"],
+["listen","听","/ˈlɪsn/","Listen, please.","👂"],["open","打开","/ˈoʊpən/","Open the book.","📖"],
+["close","关上","/kloʊz/","Close the door.","🚪"],["wait","等一等","/weɪt/","Wait, please.","✋"]]},
+{id:"weather",name:"天气季节",en:"Weather",scene:"出门看天气",em:"🌤️",pattern:"It is sunny.",patternCn:"今天是晴天。",words:[
+["sunny","晴朗的","/ˈsʌni/","It is sunny.","☀️"],["rainy","下雨的","/ˈreɪni/","It is rainy.","🌧️"],
+["cloudy","多云的","/ˈklaʊdi/","It is cloudy.","☁️"],["windy","有风的","/ˈwɪndi/","It is windy.","💨"],
+["snowy","下雪的","/ˈsnoʊi/","It is snowy.","❄️"],["hot","热的","/hɑːt/","It is hot.","🥵"],
+["cold","冷的","/koʊld/","It is cold.","🥶"],["warm","温暖的","/wɔːrm/","It is warm.","🧣"]]},
+{id:"go",name:"交通地点",en:"Go, Go, Go!",scene:"出门坐车去",em:"🚌",pattern:"I go by bus.",patternCn:"我坐公交车去。",words:[
+["bus","公交车","/bʌs/","I go by bus.","🚌"],["train","火车","/treɪn/","I go by train.","🚆"],
+["plane","飞机","/pleɪn/","I go by plane.","✈️"],["bike","自行车","/baɪk/","I ride a bike.","🚲"],
+["boat","小船","/boʊt/","I go by boat.","⛵"],["park","公园","/pɑːrk/","I play in the park.","🌳"],
+["zoo","动物园","/zuː/","I go to the zoo.","🦁"],["home","家","/hoʊm/","I go home.","🏠"]]},
+{id:"room",name:"房间物品",en:"My Room",scene:"我的家",em:"🏠",pattern:"This is my room.",patternCn:"这是我的房间。",words:[
+["bedroom","卧室","/ˈbedruːm/","This is my bedroom.","🛏️"],["kitchen","厨房","/ˈkɪtʃɪn/","This is the kitchen.","🍳"],
+["table","桌子","/ˈteɪbl/","This is a table.","🍽️"],["sofa","沙发","/ˈsoʊfə/","This is a sofa.","🛋️"],
+["clock","时钟","/klɑːk/","This is a clock.","🕐"],["phone","电话","/foʊn/","This is a phone.","📱"],
+["key","钥匙","/kiː/","This is my key.","🔑"],["box","盒子","/bɑːks/","This is a box.","📦"]]},
+{id:"feelings",name:"感受状态",en:"How I Feel",scene:"我今天的感觉",em:"😊",pattern:"I am happy.",patternCn:"我很开心。",words:[
+["happy","开心","/ˈhæpi/","I am happy.","😊"],["sad","难过","/sæd/","I am sad.","😢"],
+["hungry","饿了","/ˈhʌŋɡri/","I am hungry.","😋"],["thirsty","渴了","/ˈθɜːrsti/","I am thirsty.","🥤"],
+["tired","累了","/ˈtaɪərd/","I am tired.","🥱"],["angry","生气","/ˈæŋɡri/","I am angry.","😠"],
+["sick","生病了","/sɪk/","I am sick.","🤒"],["fine","很好","/faɪn/","I am fine.","👍"]]}]};
+var SKINS=[["forest","🌲 森林乐园"],["ocean","🌊 海洋世界"],["space","🚀 太空探险"],["candy","🍬 糖果小镇"]];
+</script>
+<script>
+"use strict";
+var KEY="kidsEnglishLocalV1";
+var S=load();
+function load(){try{var s=JSON.parse(localStorage.getItem(KEY));if(s&&s.v===1)return s;}catch(e){}
+ return{v:1,age:null,skin:"forest",slow:true,points:0,seen:{},right:{},wrong:{},awarded:{},steps:{},days:[]};}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
+function $(id){return document.getElementById(id);}
+function esc(t){return String(t).replace(/&/g,"&amp;").replace(/</g,"&lt;");}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function themes(){return THEMES[S.age||"4-5"];}
+function themeById(id){var ts=themes();for(var i=0;i<ts.length;i++)if(ts[i].id===id)return ts[i];return ts[0];}
+function wkey(t,w){return S.age+"/"+t.id+"/"+w[0];}
+function todayStr(){var d=new Date();return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate();}
+function markDay(){var t=todayStr();if(S.days.indexOf(t)<0){S.days.push(t);save();}}
+function award(key,n){if(!S.awarded[key]){S.awarded[key]=1;S.points+=n;save();}}
+/* 发音：手机/浏览器自带英文语音（speechSynthesis），无预录音频 */
+var voice=null;
+function pickVoice(){if(!("speechSynthesis" in window))return;var vs=speechSynthesis.getVoices();
+ for(var i=0;i<vs.length;i++){if(/^en[-_]US/i.test(vs[i].lang)){voice=vs[i];return;}}
+ for(var j=0;j<vs.length;j++){if(/^en/i.test(vs[j].lang)){voice=vs[j];return;}}}
+if("speechSynthesis" in window){pickVoice();speechSynthesis.onvoiceschanged=pickVoice;}
+function speak(text,onend){if(!("speechSynthesis" in window)){if(onend)onend();return;}
+ speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(text);u.lang="en-US";
+ if(voice)u.voice=voice;u.rate=S.slow?0.72:0.95;u.pitch=1.05;
+ if(onend){u.onend=onend;u.onerror=onend;}speechSynthesis.speak(u);}
+function speakWordSentence(w){speak(w[0]+". "+w[3]);}
+function stopSpeak(){if("speechSynthesis" in window)speechSynthesis.cancel();}
+function applySkin(){document.body.setAttribute("data-skin",S.skin);}
+function render(html){stopSpeak();$("app").innerHTML=html;window.scrollTo(0,0);}
+
+/* ---------- 欢迎 / 选年龄 ---------- */
+function showWelcome(){render('<div class="center" style="padding-top:8vh"><div class="fox">🦊</div>'+
+ '<h1>Hello! 你好呀！</h1><p class="sub">我是小狐狸老师，我们一起玩英语吧！</p>'+
+ '<button class="bigbtn" onclick="showAge()">▶ 开始玩</button>'+
+ '<p class="small">本地离线版：不用联网，进度保存在这台手机里。<br>发音用手机自带的英文语音，第一次点读如果没声音，请检查媒体音量。</p></div>');}
+function showAge(){render('<div class="center"><div class="fox" style="font-size:64px">🦊</div><h1>你几岁啦？</h1></div>'+
+ '<button class="bigbtn" onclick="setAge(\'4-5\')">4–5 岁<br><span style="font-size:16px;font-weight:400">看图听音 · 点读模仿，不拼写</span></button>'+
+ '<button class="bigbtn alt" onclick="setAge(\'6-7\')">6–7 岁<br><span style="font-size:16px;font-weight:400">短句认读 · 字母拼写</span></button>'+
+ (S.age?'<button class="btn" onclick="showHome()">← 返回首页</button>':'')+
+ '<p class="small center">选好会记住，下次打开直接进首页；家长可在首页切换。</p>');}
+function setAge(a){S.age=a;save();markDay();showHome();}
+
+/* ---------- 首页 ---------- */
+function todayTheme(){var d=new Date();var n=Math.floor((d-new Date(d.getFullYear(),0,0))/864e5);return themes()[n%themes().length];}
+function learnedCount(){return Object.keys(S.seen).length;}
+function wrongList(){var out=[];themes().forEach(function(t){t.words.forEach(function(w){
+ var k=wkey(t,w);if((S.wrong[k]||0)>(S.right[k]||0))out.push({t:t,w:w,n:S.wrong[k]});});});
+ return out.sort(function(a,b){return b.n-a.n;});}
+function dots(t){var done=S.steps[S.age+"/"+t.id]||0;var s="";for(var i=1;i<=4;i++)s+=i<=done?"●":"○";return s;}
+function showHome(){applySkin();var tt=todayTheme();var wl=wrongList();
+ var cards=themes().map(function(t){return '<button class="theme" onclick="showTheme(\''+t.id+'\')">'+
+  '<span class="em">'+t.em+'</span><b>'+t.name+'</b><span class="sub">'+t.en+" · "+t.scene+'</span><br>'+
+  '<span class="dots">'+dots(t)+'</span> <span class="sub">'+t.words.length+' 个词</span></button>';}).join("");
+ var skins=SKINS.map(function(s){return '<button class="btn'+(S.skin===s[0]?" on":"")+'" onclick="setSkin(\''+s[0]+'\')">'+s[1]+'</button>';}).join("");
+ render('<div class="center"><span style="font-size:54px">🦊</span><h1 style="display:inline"> 英语学习乐园</h1></div>'+
+ '<div class="stats"><div class="stat"><b>'+S.points+'</b><span>积分</span></div>'+
+ '<div class="stat"><b>'+learnedCount()+'</b><span>已学单词</span></div>'+
+ '<div class="stat"><b>'+S.days.length+'</b><span>一起玩了(天)</span></div>'+
+ '<div class="stat"><b>'+(S.age==="6-7"?"6–7":"4–5")+'岁</b><span>年龄档</span></div></div>'+
+ '<div class="card"><h3 style="margin-top:0">🌞 今日成长计划</h3><p class="sub">今天学「'+tt.name+" · "+tt.scene+'」<br>句型：<b>'+esc(tt.pattern)+"</b> "+esc(tt.patternCn)+"<br>核心词："+
+ tt.words.slice(0,6).map(function(w){return w[0];}).join(" · ")+'</p>'+
+ '<button class="bigbtn" onclick="showTheme(\''+tt.id+'\')">开始今日微课</button>'+
+ '<button class="btn" onclick="showListen(\'today\')">🎧 熏听今日内容</button>'+
+ (wl.length?'<button class="btn" onclick="startReview()">🔁 今日复习（'+wl.length+' 个常错词）</button>':'')+'</div>'+
+ '<h2>🗺️ 一天的探险地图</h2><div class="grid">'+cards+'</div>'+
+ '<h2>🎨 换个样子</h2><div>'+skins+'</div>'+
+ '<h2>⚙️ 家长设置</h2><div>'+
+ '<button class="btn" onclick="showAge()">切换年龄档</button>'+
+ '<button class="btn" onclick="toggleSlow()">发音：'+(S.slow?"慢速":"正常速")+'</button>'+
+ '<button class="btn" onclick="showListen(\'wake\')">🌅 叫早熏听</button>'+
+ '<button class="btn" onclick="showListen(\'sleep\')">🌙 睡前熏听</button>'+
+ '<button class="btn" onclick="showParent()">👨‍👩‍👧 家长角</button></div>'+
+ '<p class="small">四步学法：①认识（点读）→ ②听懂（听音选图）→ ③读懂（看图选词'+(S.age==="6-7"?"、补字母、拼写":"")+'）→ ④说出来（跟读句型）。答错不扣分，慢慢来。</p>');}
+function setSkin(s){S.skin=s;save();showHome();}
+function toggleSlow(){S.slow=!S.slow;save();showHome();}
+
+/* ---------- 主题页 ---------- */
+var STEPNAMES=[["👀","认识","点一点，听一听"],["👂","听懂","听声音，找图片"],
+ ["📖","读懂","看图片，认单词"],["🗣️","说出来","跟我一起说"]];
+function showTheme(id){var t=themeById(id);var done=S.steps[S.age+"/"+t.id]||0;
+ var btns=STEPNAMES.map(function(s,i){var n=i+1;var locked=n>done+1;
+  return '<button class="stepbtn" '+(locked?"disabled":"")+' onclick="startStep(\''+t.id+"',"+n+')">'+
+  '<span class="n">'+s[0]+'</span><span>第'+n+"步 "+s[1]+'<br><span class="sub" style="font-weight:400">'+s[2]+
+  (n<=done?" · 已完成 ⭐":locked?" · 先完成上一步":"")+"</span></span></button>";}).join("");
+ render('<div class="topbar"><button class="back" onclick="showHome()">← 首页</button><h2 style="margin:0">'+t.em+" "+t.name+'</h2></div>'+
+ '<p class="sub">'+t.en+" · "+t.scene+" · "+t.words.length+' 个词</p>'+
+ '<div class="card center"><div style="font-size:22px;font-weight:700">'+esc(t.pattern)+'</div><div class="sub">'+esc(t.patternCn)+
+ '</div><button class="btn" onclick="speak(\''+t.pattern.replace(/'/g,"\\'")+'\')">🔊 听句型</button></div>'+btns+
+ '<p class="small">一步一步来，不跳步：认识了再听懂，听懂了再读懂，最后说出来。</p>');}
+function completeStep(t,n){var k=S.age+"/"+t.id;if((S.steps[k]||0)<n){S.steps[k]=n;award("step/"+k+"/"+n,20);}save();markDay();}
+function stepDone(t,n){completeStep(t,n);
+ render('<div class="center" style="padding-top:10vh"><div style="font-size:90px">⭐🎉</div><h1>太棒啦！</h1>'+
+ '<p class="sub">「'+t.name+"」第"+n+"步「"+STEPNAMES[n-1][1]+'」完成，积分 '+S.points+'</p>'+
+ (n<4?'<button class="bigbtn" onclick="startStep(\''+t.id+"',"+(n+1)+')">下一步：'+STEPNAMES[n][1]+'</button>'
+      :'<button class="bigbtn" onclick="showHome()">回首页选新主题</button>')+
+ '<button class="btn" onclick="showTheme(\''+t.id+'\')">回到主题</button></div>');
+ speak("Great job!");}
+function startStep(id,n){var t=themeById(id);
+ if(n===1)step1(t);else if(n===2)startQuiz(t,2);else if(n===3)step3(t);else step4(t);}
+
+/* 第1步 认识 */
+function step1(t){var tapped={};
+ var cards=t.words.map(function(w,i){return '<button class="wcard" id="wc'+i+'" onclick="tapCard(\''+t.id+"',"+i+')">'+
+  '<div class="em">'+w[4]+'</div><div class="w">'+esc(w[0])+'</div><div class="m">'+esc(w[1])+'</div></button>';}).join("");
+ render('<div class="topbar"><button class="back" onclick="showTheme(\''+t.id+'\')">← 返回</button><h2 style="margin:0">👀 第1步 认识</h2></div>'+
+ '<p class="sub">点一点每张图片，听听它怎么读。</p><div class="wordgrid">'+cards+'</div>'+
+ '<button class="bigbtn" id="s1done" disabled onclick="stepDone(themeById(\''+t.id+'\'),1)">我都认识啦 ✓</button>');
+ window._tapped=tapped;window._t1=t;}
+function tapCard(id,i){var t=themeById(id),w=t.words[i];speakWordSentence(w);
+ S.seen[wkey(t,w)]=1;award("seen/"+wkey(t,w),5);save();
+ $("wc"+i).classList.add("done");window._tapped[i]=1;
+ if(Object.keys(window._tapped).length>=t.words.length)$("s1done").disabled=false;}
+
+/* 第2步 听懂 / 复习（通用选择题） */
+var Q=null;
+function startQuiz(t,step){var items=shuffle(t.words.map(function(w){return{t:t,w:w};}));
+ Q={t:t,step:step,queue:items,total:items.length,done:0,mode:"listen"};quizNext();}
+function startReview(){var wl=wrongList();if(!wl.length){showHome();return;}
+ Q={t:null,step:0,queue:shuffle(wl.slice(0,8)),total:Math.min(8,wl.length),done:0,mode:"listen"};quizNext();}
+function quizNext(){if(!Q.queue.length){var t=Q.t,step=Q.step;Q=null;
+  if(step===2)stepDone(t,2);else render('<div class="center" style="padding-top:10vh"><div style="font-size:90px">⭐</div><h1>复习完成！</h1><button class="bigbtn" onclick="showHome()">回首页</button></div>');
+  return;}
+ Q.cur=Q.queue[0];var pool=Q.cur.t.words.filter(function(w){return w[0]!==Q.cur.w[0];});
+ var nOpt=S.age==="6-7"?4:3;var opts=shuffle([Q.cur.w].concat(shuffle(pool).slice(0,nOpt-1)));
+ Q.opts=opts;Q.locked=false;
+ var html=opts.map(function(w,i){return '<button class="opt" id="opt'+i+'" onclick="quizPick('+i+')"><div class="em">'+w[4]+'</div></button>';}).join("");
+ render('<div class="topbar"><button class="back" onclick="quitQuiz()">← 返回</button><h2 style="margin:0">👂 '+(Q.step===2?"第2步 听懂":"今日复习")+'</h2></div>'+
+ '<div class="progress"><i style="width:'+Math.round(Q.done/Q.total*100)+'%"></i></div>'+
+ '<p class="sub center">听一听，点出你听到的图片（'+(Q.done+1)+"/"+Q.total+'）</p>'+
+ '<div class="center"><button class="btn" style="font-size:20px;padding:16px 28px" onclick="speak(Q.cur.w[0])">🔊 再听一次</button></div>'+
+ '<div class="feedback" id="fb"></div><div class="grid">'+html+'</div>');
+ setTimeout(function(){if(Q)speak(Q.cur.w[0]);},350);}
+function quitQuiz(){var t=Q&&Q.t;Q=null;if(t)showTheme(t.id);else showHome();}
+function quizPick(i){if(!Q||Q.locked)return;var w=Q.opts[i],cur=Q.cur,k=wkey(cur.t,cur.w);
+ if(w[0]===cur.w[0]){Q.locked=true;$("opt"+i).classList.add("good");
+  $("fb").textContent="🎉 对啦！"+cur.w[0]+" "+cur.w[1];
+  S.right[k]=(S.right[k]||0)+1;S.seen[k]=1;award("listen/"+k,10);save();speak(cur.w[0]+". Great!");
+  Q.queue.shift();Q.done++;setTimeout(quizNext,1100);}
+ else{$("opt"+i).classList.add("bad");S.wrong[k]=(S.wrong[k]||0)+1;save();
+  var rightIdx=Q.opts.indexOf(cur.w);$("opt"+rightIdx).classList.add("good");
+  $("fb").textContent="没关系，再听一次："+cur.w[0]+" 是"+cur.w[1]+"，点绿色的那张吧";
+  speak(cur.w[0]);Q.locked=true;Q.queue.push(Q.queue.shift());setTimeout(quizNext,1800);}}
+
+/* 第3步 读懂 */
+function step3(t){var items=shuffle(t.words.map(function(w){return{t:t,w:w};}));
+ Q={t:t,step:3,queue:items,total:items.length,done:0};readNext();}
+function readNext(){if(!Q.queue.length){var t=Q.t;Q=null;stepDone(t,3);return;}
+ Q.cur=Q.queue[0];var w=Q.cur.w;Q.locked=false;
+ var single=/^[a-z]+$/.test(w[0]);
+ var kind="choice";
+ if(S.age==="6-7"&&single&&w[0].length>=3)kind=(Q.done%3===1)?"fill":(Q.done%3===2&&w[0].length<=6)?"spell":"choice";
+ Q.kind=kind;
+ var head='<div class="topbar"><button class="back" onclick="quitQuiz()">← 返回</button><h2 style="margin:0">📖 第3步 读懂</h2></div>'+
+  '<div class="progress"><i style="width:'+Math.round(Q.done/Q.total*100)+'%"></i></div>';
+ if(kind==="choice"){var pool=Q.cur.t.words.filter(function(x){return x[0]!==w[0];});
+  var opts=shuffle([w].concat(shuffle(pool).slice(0,2)));Q.opts=opts;
+  render(head+'<div class="center"><div style="font-size:110px">'+w[4]+'</div><p class="sub">哪个是它的英文名字？（'+w[1]+'）</p></div>'+
+   '<div class="feedback" id="fb"></div>'+opts.map(function(o,i){
+    return '<button class="opt" id="opt'+i+'" onclick="readPick('+i+')">'+esc(o[0])+'</button>';}).join(""));
+ }else if(kind==="fill"){var pos=1+Math.floor(Math.random()*(w[0].length-1));Q.pos=pos;
+  var letters=shuffle([w[0][pos]].concat(shuffle("abcdefghijklmnopqrstuvwxyz".split("").filter(function(c){return c!==w[0][pos];})).slice(0,2)));
+  Q.opts=letters;
+  var shown=w[0].split("").map(function(c,i){return '<span class="letter'+(i===pos?"":" filled")+'">'+(i===pos?"?":c)+'</span>';}).join("");
+  render(head+'<div class="center"><div style="font-size:80px">'+w[4]+'</div><p class="sub">'+w[1]+'，中间少了哪个字母？</p><div>'+shown+'</div></div>'+
+   '<div class="feedback" id="fb"></div><div class="grid" style="grid-template-columns:1fr 1fr 1fr">'+
+   letters.map(function(c,i){return '<button class="opt" id="opt'+i+'" onclick="readPick('+i+')">'+c+'</button>';}).join("")+'</div>');
+ }else{Q.built="";var bank=shuffle(w[0].split(""));Q.bank=bank;
+  render(head+'<div class="center"><div style="font-size:80px">'+w[4]+'</div><p class="sub">'+w[1]+'，按顺序点字母拼出来</p>'+
+   '<div id="slots">'+w[0].split("").map(function(){return '<span class="letter">·</span>';}).join("")+'</div></div>'+
+   '<div class="feedback" id="fb"></div><div class="center">'+
+   bank.map(function(c,i){return '<button class="btn" id="bank'+i+'" style="font-size:24px;min-width:56px" onclick="spellPick('+i+')">'+c+'</button>';}).join("")+'</div>'+
+   '<div class="center"><button class="btn" onclick="speak(Q.cur.w[0])">🔊 听一听</button></div>');}}
+function readRight(){var k=wkey(Q.cur.t,Q.cur.w);S.right[k]=(S.right[k]||0)+1;S.seen[k]=1;
+ award("read/"+k,10);save();Q.queue.shift();Q.done++;setTimeout(readNext,1100);}
+function readWrong(msg){var k=wkey(Q.cur.t,Q.cur.w);S.wrong[k]=(S.wrong[k]||0)+1;save();
+ $("fb").textContent=msg;speak(Q.cur.w[0]);}
+function readPick(i){if(!Q||Q.locked)return;var w=Q.cur.w;
+ if(Q.kind==="choice"){if(Q.opts[i][0]===w[0]){Q.locked=true;$("opt"+i).classList.add("good");
+   $("fb").textContent="🎉 对啦！"+w[0];speak(w[0]);readRight();}
+  else{$("opt"+i).classList.add("bad");$("opt"+Q.opts.indexOf(w)).classList.add("good");
+   readWrong("没关系，它是 "+w[0]+"，记住它，等会儿还会出现");Q.locked=true;Q.queue.push(Q.queue.shift());setTimeout(readNext,1800);}}
+ else{if(Q.opts[i]===w[0][Q.pos]){Q.locked=true;$("opt"+i).classList.add("good");
+   $("fb").textContent="🎉 对啦！"+w[0];speak(w[0]);readRight();}
+  else{$("opt"+i).classList.add("bad");readWrong("再想想，听听它的读音");}}}
+function spellPick(i){if(!Q||Q.locked)return;var w=Q.cur.w,c=Q.bank[i];
+ if(c===w[0][Q.built.length]){Q.built+=c;$("bank"+i).disabled=true;$("bank"+i).style.opacity=.3;
+  $("slots").innerHTML=w[0].split("").map(function(_,j){
+   return '<span class="letter'+(j<Q.built.length?" filled":"")+'">'+(j<Q.built.length?Q.built[j]:"·")+'</span>';}).join("");
+  if(Q.built===w[0]){Q.locked=true;$("fb").textContent="🎉 拼对啦！"+w[0];speak(w[0]);readRight();}}
+ else{readWrong("这个字母不对哦，再听一次");}}
+
+/* 第4步 说出来 */
+var SP=null;
+function step4(t){SP={t:t,i:0};speakNext();}
+function speakNext(){var t=SP.t;
+ if(SP.i>=t.words.length){var tt=t;SP=null;stepDone(tt,4);return;}
+ var w=t.words[SP.i];
+ render('<div class="topbar"><button class="back" onclick="SP=null;showTheme(\''+t.id+'\')">← 返回</button><h2 style="margin:0">🗣️ 第4步 说出来</h2></div>'+
+ '<div class="progress"><i style="width:'+Math.round(SP.i/t.words.length*100)+'%"></i></div>'+
+ '<div class="center"><div style="font-size:120px">'+w[4]+'</div>'+
+ '<div style="font-size:34px;font-weight:800">'+esc(w[0])+'</div><div class="sub">'+esc(w[1])+'</div>'+
+ '<div class="card"><div style="font-size:22px;font-weight:700">'+esc(w[3])+'</div>'+
+ '<button class="btn" onclick="speakWordSentence(SP.t.words[SP.i])">🔊 听示范</button></div>'+
+ '<p class="sub">先听一遍，再大声跟读单词和句子。<br>读好了就点下面的大按钮（不用录音，不打分）。</p>'+
+ '<button class="bigbtn" onclick="speakDone()">🎤 我读好啦</button>'+
+ '<button class="btn" onclick="speakDone()">家长确认：他说出来了</button></div>');
+ setTimeout(function(){if(SP)speakWordSentence(w);},350);}
+function speakDone(){var w=SP.t.words[SP.i],k=wkey(SP.t,w);
+ S.seen[k]=1;award("speak/"+k,10);save();SP.i++;speakNext();}
+
+/* ---------- 熏听 ---------- */
+var L=null;
+function listenQueue(kind){var items=[];
+ if(kind==="today"){var t=todayTheme();t.words.forEach(function(w){items.push({t:t,w:w});});}
+ else if(kind==="wake"){["family","day"].forEach(function(id){var t=null;
+   ["4-5","6-7"].forEach(function(a){THEMES[a].forEach(function(x){if(x.id===id)t=x;});});
+   if(t)t.words.slice(0,6).forEach(function(w){items.push({t:t,w:w});});});}
+ else{["feelings","day"].forEach(function(id){var t=null;
+   ["4-5","6-7"].forEach(function(a){THEMES[a].forEach(function(x){if(x.id===id)t=x;});});
+   if(t)t.words.slice(0,6).forEach(function(w){items.push({t:t,w:w});});});}
+ return items;}
+function showListen(kind){L={kind:kind,items:listenQueue(kind),i:0,playing:false};
+ var title=kind==="today"?"🎧 熏听今日内容":kind==="wake"?"🌅 叫早熏听":"🌙 睡前熏听";
+ render('<div class="topbar"><button class="back" onclick="L=null;showHome()">← 首页</button><h2 style="margin:0">'+title+'</h2></div>'+
+ '<p class="sub center">只听就好，不用回答。每个词读两遍，再读句子。</p>'+
+ '<div class="listenem" id="lem">🦊</div><div class="center" id="lword" style="font-size:30px;font-weight:800">准备好了吗？</div>'+
+ '<div class="center sub" id="lsub"></div><div class="feedback" id="lpos"></div>'+
+ '<div class="ctl"><button class="small" onclick="listenMove(-1)">⏮</button>'+
+ '<button id="lplay" onclick="listenToggle()">▶</button>'+
+ '<button class="small" onclick="listenMove(1)">⏭</button></div>'+
+ '<p class="small center">熏听用手机自带英文语音连播；锁屏或切到后台时，多数手机会暂停，回来点播放继续。</p>');}
+function listenShow(){var it=L.items[L.i];$("lem").textContent=it.w[4];
+ $("lword").textContent=it.w[0];$("lsub").textContent=it.w[1]+" · "+it.w[3];
+ $("lpos").textContent=(L.i+1)+" / "+L.items.length;}
+function listenPlay(){if(!L)return;listenShow();L.playing=true;$("lplay").textContent="⏸";
+ var it=L.items[L.i];var my=L;
+ speak(it.w[0]+". "+it.w[0]+". "+it.w[3],function(){
+  if(L!==my||!L.playing)return;
+  if(L.i<L.items.length-1){L.i++;setTimeout(listenPlay,600);}
+  else{L.playing=false;$("lplay").textContent="▶";$("lpos").textContent="听完啦 ⭐";speak("Great job!");}});}
+function listenToggle(){if(!L)return;
+ if(L.playing){L.playing=false;stopSpeak();$("lplay").textContent="▶";}
+ else listenPlay();}
+function listenMove(d){if(!L)return;L.i=Math.max(0,Math.min(L.items.length-1,L.i+d));
+ if(L.playing)listenPlay();else listenShow();}
+
+/* ---------- 家长角 ---------- */
+function showParent(){var wl=wrongList();var learned=[];
+ themes().forEach(function(t){t.words.forEach(function(w){if(S.seen[wkey(t,w)])learned.push({t:t,w:w});});});
+ var totalRight=0,totalWrong=0;Object.keys(S.right).forEach(function(k){totalRight+=S.right[k];});
+ Object.keys(S.wrong).forEach(function(k){totalWrong+=S.wrong[k];});
+ var acc=(totalRight+totalWrong)?("答对 "+totalRight+" / 答题 "+(totalRight+totalWrong)):"还没有答题记录";
+ var tt=todayTheme();
+ render('<div class="topbar"><button class="back" onclick="showHome()">← 首页</button><h2 style="margin:0">👨‍👩‍👧 家长角</h2></div>'+
+ '<div class="card"><h3 style="margin-top:0">学习情况</h3><p class="sub">年龄档：'+(S.age==="6-7"?"6–7":"4–5")+' 岁 · 积分 '+S.points+
+ ' · 已学 '+learned.length+' 词 · 一起玩了 '+S.days.length+' 天<br>'+acc+'</p>'+
+ '<p class="sub">四步学法：认识→听懂→读懂→说出来，不跳步。'+(S.age==="4-5"?"4–5 岁不拼写、词卡不展示音标，音标只在这里给家长陪读。":"6–7 岁读懂步含补字母和简单拼写。")+'</p>'+
+ '<p class="sub">🏠 今天在家配合一句：吃饭或喝水时问孩子「'+esc(tt.pattern)+'」，让他指一指或跟读。</p></div>'+
+ '<div class="card"><h3 style="margin-top:0">已学单词（'+learned.length+'）</h3>'+
+ (learned.length?learned.map(function(x){return '<span class="chip">'+x.w[4]+" "+esc(x.w[0])+" "+esc(x.w[2])+" "+esc(x.w[1])+'</span>';}).join(""):'<p class="sub">还没有，先从今日微课开始吧。</p>')+'</div>'+
+ '<div class="card"><h3 style="margin-top:0">常错词</h3>'+
+ (wl.length?wl.map(function(x){return '<span class="chip">'+x.w[4]+" "+esc(x.w[0])+" "+esc(x.w[1])+"（错 "+x.n+' 次）</span>';}).join(""):'<p class="sub">暂无常错词。</p>')+'</div>'+
+ '<div class="card"><h3 style="margin-top:0">发音说明</h3><p class="sub">本地版没有预录音频，发音用这台手机/浏览器自带的英文语音（慢速）。不同手机声音略有不同；如果完全没声音，请检查媒体音量，或在手机设置里安装英文语音包。</p></div>'+
+ '<div class="card"><h3 style="margin-top:0">重置学习进度</h3><p class="sub">家长长按下面按钮 1.2 秒，再答算术题并二次确认。积分、已学、常错词、打卡会清掉找不回来，年龄和皮肤恢复默认。</p>'+
+ '<button class="bigbtn alt" id="resetBtn">长按重置（家长）</button><div id="resetArea"></div></div>');
+ var btn=$("resetBtn"),timer=null;
+ btn.addEventListener("pointerdown",function(){timer=setTimeout(resetGate,1200);});
+ ["pointerup","pointerleave","pointercancel"].forEach(function(ev){
+  btn.addEventListener(ev,function(){if(timer)clearTimeout(timer);});});}
+function resetGate(){var a=3+Math.floor(Math.random()*7),b=2+Math.floor(Math.random()*8);
+ window._ans=a+b;
+ $("resetArea").innerHTML='<p class="sub">家长验证：'+a+" + "+b+' = ?</p>'+
+ '<input type="number" id="ans" inputmode="numeric"> <button class="btn" onclick="resetCheck()">确认</button>'+
+ '<div class="feedback" id="rfb"></div>';}
+function resetCheck(){if(parseInt($("ans").value,10)!==window._ans){
+  $("rfb").textContent="答案不对，再想想。";return;}
+ $("resetArea").innerHTML='<p class="sub"><b>真的要清空全部学习进度吗？清掉找不回来。</b></p>'+
+ '<button class="btn" onclick="doReset()">是的，清空</button><button class="btn" onclick="showParent()">不清空</button>';}
+function doReset(){try{localStorage.removeItem(KEY);}catch(e){}S=load();applySkin();showWelcome();}
+
+/* ---------- 启动 ---------- */
+applySkin();
+if(S.age){markDay();showHome();}else showWelcome();
+</script>
+</body>
+</html>
