@@ -8,3 +8,4 @@
 
 ## 项目
 - [Muse 真人美女独立 IP 视频](projects/muse-ip-video/README.md)：锁建模脸+拆爆款结构，EP01 已完成
+- [小然小红书](projects/xiaohongshu-xiaoran/README.md)：X 热点迁移小红书，身材穿搭展示卖服装，含调研与开号包
