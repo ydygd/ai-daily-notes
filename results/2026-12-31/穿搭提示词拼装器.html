@@ -1,0 +1,51 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>小然穿搭提示词拼装器</title>
+<style>body{font-family:system-ui,-apple-system,"PingFang SC",sans-serif;margin:0;background:#fff7f9;color:#222}main{max-width:760px;margin:auto;padding:20px}h1{font-size:24px}.card{background:#fff;border:1px solid #f3cbd6;border-radius:16px;padding:16px;margin:14px 0}label{display:block;font-weight:600;margin:12px 0 6px}select,button{width:100%;padding:12px;border-radius:10px;border:1px solid #ddd;font-size:16px}button{background:#e94f7a;color:#fff;border:0;margin-top:14px;cursor:pointer}pre{white-space:pre-wrap;background:#fff0f4;padding:14px;border-radius:12px;line-height:1.6}.tip{color:#777;font-size:14px}</style></head>
+<body><main><h1>小然穿搭提示词拼装器 🎀</h1>
+<p class="tip">小红书专属：真实街拍/夜行存档，不用抖音深色木墙高机位自拍。选 5 个模块，一键生成出图提示词 + 小红书文案骨架。</p>
+<div class="card">
+<label>单品（甜+性感）</label><select id="outfit">
+<option>粉色露肩蕾丝蝴蝶结上衣+低腰百褶短裙+蕾丝边过膝白袜+厚底玛丽珍</option>
+<option>黑挂脖蕾丝蝴蝶结裙+过膝白袜+厚底玛丽珍+粉色小包</option>
+<option>奶白露肩针织短上衣+浅粉百褶短裙+过膝白袜+玛丽珍</option>
+<option>缎面吊带中长裙+珍珠小包+细带凉鞋</option>
+<option>白衬衫扎腰+黑百褶短裙+过膝白袜+玛丽珍</option></select>
+<label>场景</label><select id="scene">
+<option>普通中国城市街道，电动车、落叶、店铺和路人虚化背景</option>
+<option>夜宵摊门口，蒸汽、电动车、湿地面、塑料凳，手拿奶茶</option>
+<option>便利店外路口护栏，霓虹招牌和车流虚化</option>
+<option>咖啡店外摆旁的普通人行道，公交站入镜</option></select>
+<label>机位/动作</label><select id="camera">
+<option>朋友视角七分身，走路回头抓拍</option>
+<option>全身他拍，撩发瞬间，腿部完整入镜</option>
+<option>路口俯拍带斑马线，抬眼浅笑</option>
+<option>手搭护栏侧身回头，克制直视镜头</option></select>
+<label>光线</label><select id="light">
+<option>傍晚自然光，手机抓拍感</option>
+<option>阴天柔光，真实皮肤纹理</option>
+<option>夜晚手机闪光灯打亮人物，背景偏暗</option></select>
+<label>记忆点</label><select id="hook">
+<option>珍珠包点睛，蝴蝶结发夹</option>
+<option>粉色小包点睛，蓝色美甲手势入镜</option>
+<option>红色小包点睛，碎发被风吹起</option></select>
+<button onclick="gen()">生成提示词+文案</button>
+<button onclick="copyOut()" style="background:#333">复制全部</button>
+</div>
+<div class="card"><pre id="out">点「生成」试试 👆</pre></div>
+<script>
+function gen(){
+ const o=document.getElementById('outfit').value,s=document.getElementById('scene').value,
+ c=document.getElementById('camera').value,l=document.getElementById('light').value,h=document.getElementById('hook').value;
+ const item=o.split('+')[0];
+ document.getElementById('out').textContent=
+`【出图提示词】175cm甜妹性感穿搭AI虚拟人物小然，同一张脸，真人比例不娃娃化，真实皮肤纹理和碎发。穿：${o}。场景：${s}。机位：${c}。光线：${l}。记忆点：${h}。不要明信片蓝天草坪，不要站桩摆拍，不要封面大字。
+
+【小红书标题】175高个子穿${item}，腰线和腿长都出来了
+【正文骨架】今天这套的看点是甜和性感一起：露肩/挂脖拉肩颈线，短下装+过膝袜拉腿长。175穿参考置顶评论，165以下先看裙长再下单。你们更喜欢白天街拍还是夜行存档？
+（小然是AI虚拟人物，穿搭为AI生成展示）
+【标签】#175穿搭 #高个子女生穿搭 #甜妹穿搭 #显瘦穿搭 #日常穿搭 #约会穿搭
+【置顶评论】尺码参考：175/52kg穿M（裙长/裤长按实际商品改）；想要同款扣「同款」，人多就上橱窗～`;
+}
+function copyOut(){navigator.clipboard&&navigator.clipboard.writeText(document.getElementById('out').textContent);alert('已复制');}
+gen();
+</script></main></body></html>
