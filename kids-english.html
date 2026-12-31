@@ -3,55 +3,58 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
-<title>儿童英语学习乐园（本地版）</title>
+<title>儿童英语学习乐园（故事闯关版）</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-:root{--bg:#e8f6e3;--card:#ffffff;--ink:#23402a;--muted:#5b7a63;--accent:#3d9b4f;--accent2:#ffb703;--soft:#d3eed2;--line:#bfe3c0}
-body[data-skin="ocean"]{--bg:#e0f2fb;--card:#ffffff;--ink:#123a52;--muted:#4d7288;--accent:#1b8ac2;--accent2:#ff9f43;--soft:#cdeefb;--line:#a8dcf2}
-body[data-skin="space"]{--bg:#e9e7fb;--card:#ffffff;--ink:#2c2757;--muted:#625d8f;--accent:#6c5ce7;--accent2:#f6b93b;--soft:#ddd9fb;--line:#c4bdf2}
-body[data-skin="candy"]{--bg:#fdeef4;--card:#ffffff;--ink:#5a2440;--muted:#96617c;--accent:#e5639a;--accent2:#ffb703;--soft:#fbd9e8;--line:#f3bcd4}
-body{margin:0;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--ink)}
-#app{max-width:520px;margin:0 auto;padding:16px 16px 40px;min-height:100vh}
+:root{--bg:#e8f6e3;--card:#fff;--ink:#23402a;--muted:#5b7a63;--accent:#3d9b4f;--accent2:#ffb703;--soft:#d3eed2;--line:#bfe3c0}
+body[data-skin="ocean"]{--bg:#e0f2fb;--ink:#123a52;--muted:#4d7288;--accent:#1b8ac2;--accent2:#ff9f43;--soft:#cdeefb;--line:#a8dcf2}
+body[data-skin="space"]{--bg:#e9e7fb;--ink:#2c2757;--muted:#625d8f;--accent:#6c5ce7;--accent2:#f6b93b;--soft:#ddd9fb;--line:#c4bdf2}
+body[data-skin="candy"]{--bg:#fdeef4;--ink:#5a2440;--muted:#96617c;--accent:#e5639a;--soft:#fbd9e8;--line:#f3bcd4}
+body{margin:0;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--ink);overflow-x:hidden}
+#app{max-width:520px;margin:0 auto;padding:16px 16px 48px;min-height:100vh}
 h1{font-size:30px;margin:8px 0}h2{font-size:22px;margin:18px 0 10px}h3{font-size:18px;margin:14px 0 8px}
-.sub{color:var(--muted);font-size:15px;line-height:1.6}
+.sub{color:var(--muted);font-size:15px;line-height:1.6}.center{text-align:center}.small{font-size:13px;color:var(--muted);line-height:1.6}
 .card{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:16px;margin:12px 0}
 .bigbtn{display:block;width:100%;border:0;border-radius:999px;background:var(--accent);color:#fff;font-size:24px;font-weight:700;padding:20px;margin:16px 0;cursor:pointer;box-shadow:0 4px 0 rgba(0,0,0,.15)}
-.bigbtn:active{transform:translateY(2px);box-shadow:none}
-.bigbtn.alt{background:var(--accent2);color:#4a3200}
-.bigbtn:disabled{opacity:.45}
+.bigbtn:active{transform:translateY(2px)}.bigbtn.alt{background:var(--accent2);color:#4a3200}.bigbtn:disabled{opacity:.45}
 .btn{display:inline-block;border:2px solid var(--accent);background:var(--card);color:var(--ink);border-radius:999px;font-size:17px;font-weight:600;padding:12px 20px;margin:6px 4px;cursor:pointer}
 .btn.on{background:var(--accent);color:#fff}
-.fox{font-size:96px;text-align:center;line-height:1.2}
-.center{text-align:center}
-.stats{display:flex;gap:8px}.stat{flex:1;background:var(--card);border:2px solid var(--line);border-radius:16px;padding:10px 4px;text-align:center}
-.stat b{font-size:22px;display:block}.stat span{font-size:13px;color:var(--muted)}
+.topbar{display:flex;align-items:center;gap:10px}.back{border:2px solid var(--line);background:var(--card);border-radius:999px;font-size:17px;padding:10px 16px;cursor:pointer;color:var(--ink)}
+.foxwrap{position:relative;width:170px;height:170px;margin:0 auto}
+.fox{font-size:110px;text-align:center;line-height:1.35;animation:bob 2.2s ease-in-out infinite}
+.outfit{position:absolute;inset:0;display:flex;align-items:flex-start;justify-content:center;font-size:52px;pointer-events:none;padding-top:2px}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@keyframes jump{0%{transform:scale(1)}40%{transform:scale(1.25) translateY(-16px)}100%{transform:scale(1)}}
+@keyframes shake{0%,100%{transform:rotate(0)}25%{transform:rotate(-7deg)}75%{transform:rotate(7deg)}}
+@keyframes pop{0%{transform:scale(.6);opacity:0}70%{transform:scale(1.15)}100%{transform:scale(1);opacity:1}}
+@keyframes fly{0%{transform:translate(0,0) scale(1);opacity:1}100%{transform:translate(0,-120px) scale(.4);opacity:0}}
+@keyframes fall{to{transform:translateY(105vh) rotate(720deg);opacity:.9}}
+.jump{animation:jump .6s ease}.shake{animation:shake .5s ease}.pop{animation:pop .45s ease}
+.flyer{position:fixed;left:50%;top:62%;font-size:64px;z-index:50;pointer-events:none;animation:fly .8s ease forwards}
+.confetti{position:fixed;top:-30px;z-index:60;pointer-events:none;animation:fall 1.8s ease-in forwards}
+.speech{background:var(--card);border:3px solid var(--line);border-radius:24px;padding:16px;font-size:19px;line-height:1.6;margin:12px 0;position:relative}
+.speech b{font-size:22px}
+.level{display:flex;gap:14px;align-items:center;width:100%;text-align:left;background:var(--card);border:3px solid var(--line);border-radius:22px;padding:16px;margin:12px 0;cursor:pointer;color:var(--ink)}
+.level .em{font-size:52px}.level b{font-size:20px;display:block}.level.done{border-color:var(--accent);background:var(--soft)}
+.level:nth-child(even){margin-left:28px;width:calc(100% - 28px)}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.theme{text-align:left;background:var(--card);border:2px solid var(--line);border-radius:20px;padding:14px;cursor:pointer;color:var(--ink);width:100%}
-.theme .em{font-size:44px}.theme b{font-size:19px;display:block;margin:6px 0 2px}
-.dots{font-size:15px;letter-spacing:3px;color:var(--accent)}
-.wordgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.wcard{background:var(--card);border:3px solid var(--line);border-radius:20px;padding:14px 8px;text-align:center;cursor:pointer;color:var(--ink);width:100%}
-.wcard .em{font-size:64px;line-height:1.25}.wcard .w{font-size:24px;font-weight:700}.wcard .m{color:var(--muted);font-size:15px}
-.wcard.done{border-color:var(--accent);background:var(--soft)}
-.opt{background:var(--card);border:3px solid var(--line);border-radius:20px;padding:16px 8px;text-align:center;cursor:pointer;color:var(--ink);width:100%;font-size:22px;font-weight:700}
-.opt .em{font-size:72px;line-height:1.3}
-.opt.good{border-color:var(--accent);background:var(--soft)}
-.opt.bad{border-color:var(--accent2);background:#fff6dd}
-.feedback{min-height:34px;text-align:center;font-size:19px;font-weight:700;margin:12px 0}
-.stepbtn{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:var(--card);border:2px solid var(--line);border-radius:18px;padding:16px;margin:10px 0;font-size:19px;font-weight:700;color:var(--ink);cursor:pointer}
-.stepbtn:disabled{opacity:.45}.stepbtn .n{font-size:30px}
-.topbar{display:flex;align-items:center;gap:10px}.back{border:0;background:var(--card);border:2px solid var(--line);border-radius:999px;font-size:17px;padding:10px 16px;cursor:pointer;color:var(--ink)}
-.progress{height:14px;background:var(--soft);border-radius:999px;overflow:hidden;margin:10px 0}
-.progress i{display:block;height:100%;background:var(--accent);border-radius:999px;transition:width .3s}
-.listenem{font-size:130px;text-align:center;line-height:1.35}
-.ctl{display:flex;justify-content:center;gap:10px;align-items:center}
-.ctl button{width:76px;height:76px;border-radius:50%;border:0;background:var(--accent);color:#fff;font-size:30px;cursor:pointer}
-.ctl button.small{width:60px;height:60px;background:var(--card);color:var(--ink);border:2px solid var(--line);font-size:24px}
-input[type=number]{font-size:24px;width:110px;padding:10px;border-radius:12px;border:2px solid var(--line);text-align:center}
+.wcard,.opt{background:var(--card);border:3px solid var(--line);border-radius:20px;padding:14px 8px;text-align:center;cursor:pointer;color:var(--ink);width:100%;font-size:22px;font-weight:700}
+.wcard .em,.opt .em{font-size:64px;line-height:1.25}.wcard .w{font-size:24px}.wcard .m{color:var(--muted);font-size:15px;font-weight:400}
+.done{border-color:var(--accent)!important;background:var(--soft)!important}.bad{border-color:var(--accent2)!important;background:#fff6dd!important}
+.feedback{min-height:36px;text-align:center;font-size:19px;font-weight:700;margin:12px 0}
+.progress{height:14px;background:var(--soft);border-radius:999px;overflow:hidden;margin:10px 0}.progress i{display:block;height:100%;background:var(--accent);transition:width .3s}
+.stickers{display:flex;flex-wrap:wrap;gap:10px}.sticker{width:64px;height:64px;border-radius:18px;background:var(--card);border:2px dashed var(--line);display:flex;align-items:center;justify-content:center;font-size:38px}
+.sticker.got{border-style:solid;border-color:var(--accent);background:var(--soft)}
+.flipgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.flip{height:104px;font-size:48px;border-radius:18px;border:3px solid var(--line);background:var(--accent);color:#fff;cursor:pointer}
+.flip.open{background:var(--card);color:var(--ink);font-size:40px}.flip.matched{background:var(--soft);border-color:var(--accent)}
 .letter{display:inline-flex;align-items:center;justify-content:center;width:52px;height:60px;border:3px dashed var(--line);border-radius:12px;font-size:30px;font-weight:800;margin:3px;background:var(--card)}
 .letter.filled{border-style:solid;border-color:var(--accent);background:var(--soft)}
-.chips{text-align:center}.chip{font-size:15px;background:var(--soft);border-radius:999px;padding:6px 12px;margin:3px;display:inline-block}
-.small{font-size:13px;color:var(--muted);line-height:1.6}
+.chip{font-size:15px;background:var(--soft);border-radius:999px;padding:6px 12px;margin:3px;display:inline-block}
+.listenem{font-size:130px;text-align:center;line-height:1.35}
+.ctl{display:flex;justify-content:center;gap:10px}.ctl button{width:76px;height:76px;border-radius:50%;border:0;background:var(--accent);color:#fff;font-size:30px;cursor:pointer}
+.ctl button.small{width:60px;height:60px;background:var(--card);color:var(--ink);border:2px solid var(--line);font-size:24px}
+input[type=number]{font-size:24px;width:110px;padding:10px;border-radius:12px;border:2px solid var(--line);text-align:center}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
@@ -146,13 +149,13 @@ var THEMES={
 ["tired","累了","/ˈtaɪərd/","I am tired.","🥱"],["angry","生气","/ˈæŋɡri/","I am angry.","😠"],
 ["sick","生病了","/sɪk/","I am sick.","🤒"],["fine","很好","/faɪn/","I am fine.","👍"]]}]};
 var SKINS=[["forest","🌲 森林乐园"],["ocean","🌊 海洋世界"],["space","🚀 太空探险"],["candy","🍬 糖果小镇"]];
-</script>
-<script>
+</script><script>
 "use strict";
-var KEY="kidsEnglishLocalV1";
+var KEY="kidsEnglishStoryV1",OLDKEY="kidsEnglishLocalV1";
 var S=load();
 function load(){try{var s=JSON.parse(localStorage.getItem(KEY));if(s&&s.v===1)return s;}catch(e){}
- return{v:1,age:null,skin:"forest",slow:true,points:0,seen:{},right:{},wrong:{},awarded:{},steps:{},days:[]};}
+ var age=null,skin="forest";try{var o=JSON.parse(localStorage.getItem(OLDKEY));if(o){age=o.age||null;skin=o.skin||skin;}}catch(e){}
+ return{v:1,age:age,skin:skin,slow:true,points:0,seen:{},right:{},wrong:{},awarded:{},levels:{},plays:{},stickers:{},days:[]};}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
 function $(id){return document.getElementById(id);}
 function esc(t){return String(t).replace(/&/g,"&amp;").replace(/</g,"&lt;");}
@@ -163,274 +166,658 @@ function wkey(t,w){return S.age+"/"+t.id+"/"+w[0];}
 function todayStr(){var d=new Date();return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate();}
 function markDay(){var t=todayStr();if(S.days.indexOf(t)<0){S.days.push(t);save();}}
 function award(key,n){if(!S.awarded[key]){S.awarded[key]=1;S.points+=n;save();}}
-/* 发音：手机/浏览器自带英文语音（speechSynthesis），无预录音频 */
-var voice=null;
-function pickVoice(){if(!("speechSynthesis" in window))return;var vs=speechSynthesis.getVoices();
- for(var i=0;i<vs.length;i++){if(/^en[-_]US/i.test(vs[i].lang)){voice=vs[i];return;}}
- for(var j=0;j<vs.length;j++){if(/^en/i.test(vs[j].lang)){voice=vs[j];return;}}}
-if("speechSynthesis" in window){pickVoice();speechSynthesis.onvoiceschanged=pickVoice;}
-function speak(text,onend){if(!("speechSynthesis" in window)){if(onend)onend();return;}
- speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(text);u.lang="en-US";
- if(voice)u.voice=voice;u.rate=S.slow?0.72:0.95;u.pitch=1.05;
- if(onend){u.onend=onend;u.onerror=onend;}speechSynthesis.speak(u);}
-function speakWordSentence(w){speak(w[0]+". "+w[3]);}
-function stopSpeak(){if("speechSynthesis" in window)speechSynthesis.cancel();}
+/* 故事关卡：复用现有主题，按孩子的一天排序 */
+var STORY={
+"4-5":[
+["family","🌅","起床问候","小狐狸醒啦！跟家人说 hello 吧","😊","🌟"],
+["body","🧼","洗漱时间","洗洗手、摸摸小鼻子，干干净净","😄","🫧"],
+["food","🍎","吃早餐啦","小狐狸肚子咕咕叫，喂它吃早餐","😋","🍓"],
+["nature","🌳","出门看天气","推开门，看看今天外面有什么","🤩","🌈"],
+["animals","🐱","动物朋友来啦","好多小动物，来跟它们打招呼","🥰","🐾"],
+["toys","🧸","玩玩具时间","小狐狸想玩玩具，帮它找一找","😆","🎈"],
+["colors","🎨","颜色大发现","哇，好多漂亮颜色，你认识吗","😍","🎨"],
+["numbers","🌙","数星星睡觉","数一数星星，准备说晚安啦","🥱","⭐"]],
+"6-7":[
+["day","🌅","小狐狸的一天","起床、洗漱、吃饭、睡觉，一天开始啦","😊","🌟"],
+["clothes","👕","穿衣服出门","帮小狐狸挑衣服，穿好出门","😄","🧢"],
+["school","🎒","上学啦","书包里装什么？一起准备","🤓","✏️"],
+["weather","🌤️","今天什么天气","看看窗外，穿对衣服再出门","🤩","🌈"],
+["actions","🏃","听指令动起来","小狐狸说指令，你来做动作","😆","🏅"],
+["go","🚌","出发去玩啦","坐车去公园和动物园","🥰","🎈"],
+["room","🏠","回到温暖的家","到家啦，看看每个房间有什么","😌","🔑"],
+["feelings","🌙","说说今天的感觉","开心还是累了？说完就晚安啦","🥱","⭐"]]};
+var OUTFITS=[[2,"🎩","小帽子"],[4,"🧣","红围巾"],[6,"👓","小眼镜"],[8,"👑","小皇冠"]];
+function levels(){return STORY[S.age||"4-5"].map(function(s,i){return{idx:i,theme:themeById(s[0]),em:s[1],title:s[2],intro:s[3],face:s[4],sticker:s[5]};});}
+function levelWords(lv){var ws=lv.theme.words;if(ws.length<=4)return ws;
+ var half=Math.ceil(ws.length/2),plays=S.plays[S.age+"/"+lv.theme.id]||0;
+ return plays%2===0?ws.slice(0,half):ws.slice(half);}
+function stickerCount(){return Object.keys(S.stickers).length;}
+function outfitHtml(){var n=stickerCount(),got=OUTFITS.filter(function(o){return n>=o[0];});
+ return got.length?got[got.length-1][1]:"";}
+function foxHtml(face,size){return '<div class="foxwrap"'+(size?' style="width:'+size+'px;height:'+size+'px"':'')+
+ '><div class="fox" id="fox">'+(face||"🦊")+'</div><div class="outfit">'+outfitHtml()+'</div></div>';}
+function foxReact(kind){var f=$("fox");if(!f)return;f.classList.remove("jump","shake");
+ void f.offsetWidth;f.classList.add(kind==="bad"?"shake":"jump");}
+function confetti(){var em=["🎉","⭐","🎊","✨","🌟"];
+ for(var i=0;i<18;i++){var s=document.createElement("span");s.className="confetti";
+  s.textContent=em[i%em.length];s.style.left=(Math.random()*96)+"vw";
+  s.style.fontSize=(20+Math.random()*22)+"px";s.style.animationDelay=(Math.random()*.4)+"s";
+  document.body.appendChild(s);(function(el){setTimeout(function(){el.remove();},2600);})(s);}}
+function flyStar(em){var s=document.createElement("span");s.className="flyer";s.textContent=em||"⭐";
+ document.body.appendChild(s);setTimeout(function(){s.remove();},900);}
+/* 发音（iOS Safari 修复：手势内同步首句、解锁、选语音、cancel后短延迟、失败重试+提示） */
+var voice=null,audioUnlocked=false,speakSeq=0,curUtter=null,wasSpeaking=false,lastCancelAt=0;
+function pickVoice(){if(!("speechSynthesis" in window))return;var vs=[];
+ try{vs=speechSynthesis.getVoices()||[];}catch(e){vs=[];}
+ voice=null;
+ for(var i=0;i<vs.length;i++)if(/^en[-_]US/i.test(vs[i].lang)){voice=vs[i];return;}
+ for(var j=0;j<vs.length;j++)if(/^en/i.test(vs[j].lang)){voice=vs[j];return;}}
+if("speechSynthesis" in window){pickVoice();
+ if(speechSynthesis.addEventListener)speechSynthesis.addEventListener("voiceschanged",pickVoice);
+ speechSynthesis.onvoiceschanged=pickVoice;}
+function soundStatus(txt){var els=document.querySelectorAll(".sound-status");
+ for(var i=0;i<els.length;i++)els[i].textContent=txt;
+ if(!els.length){var t=document.getElementById("soundToast");
+  if(!t){t=document.createElement("div");t.id="soundToast";
+   t.style.cssText="position:fixed;left:16px;right:16px;bottom:16px;z-index:99;background:#333;color:#fff;padding:14px 16px;border-radius:16px;font-size:16px;text-align:center;box-shadow:0 4px 16px rgba(0,0,0,.3)";
+   document.body.appendChild(t);}
+  t.textContent=txt;t.style.display="block";
+  clearTimeout(t._h);t._h=setTimeout(function(){t.style.display="none";},5000);}}
+function noSoundHint(){soundStatus("🔇 没听到声音？请关掉手机静音开关、调大音量，再点「试听声音」。");}
+function unlockAudio(){ /* 必须在点击事件里同步调用 */
+ if(audioUnlocked)return;audioUnlocked=true;pickVoice();
+ if(!("speechSynthesis" in window)){noSoundHint();return;}
+ try{speechSynthesis.resume();}catch(e){}
+ speak("Hello!");}
+function testSound(){audioUnlocked=true;pickVoice();
+ if(!("speechSynthesis" in window)){soundStatus("🔇 这个浏览器不支持语音，请用 Safari 打开。");return;}
+ try{speechSynthesis.resume();}catch(e){}
+ soundStatus("🔊 正在发音…听到了吗？");
+ speak("Hello! Let's play!",function(){soundStatus("✅ 有声音啦！没听到请关静音开关、调大音量再试。");},
+  function(){noSoundHint();});}
+function speak(text,onend,onerr){speakTry(text,onend,onerr,false);}
+function speakTry(text,onend,onerr,retried){
+ if(!("speechSynthesis" in window)){noSoundHint();if(onerr)onerr();else if(onend)onend();return;}
+ var seq=++speakSeq;pickVoice();
+ var needCancel=wasSpeaking||speechSynthesis.speaking||speechSynthesis.pending;
+ if(needCancel){try{speechSynthesis.cancel();}catch(e){}wasSpeaking=false;lastCancelAt=Date.now();}
+ var doSpeak=function(){
+  if(seq!==speakSeq)return;
+  try{speechSynthesis.resume();}catch(e){}
+  var u=new SpeechSynthesisUtterance(text);curUtter=u; /* 保持引用防被回收 */
+  u.lang="en-US";if(voice)u.voice=voice; /* 无英文语音时不指定voice，只设lang */
+  u.rate=S.slow?0.72:0.95;u.pitch=1.05;u.volume=1;
+  var finished=false;
+  var finish=function(ok){if(finished||seq!==speakSeq)return;finished=true;wasSpeaking=false;
+   if(ok){if(onend)onend();}
+   else if(!retried){setTimeout(function(){if(seq===speakSeq)speakTry(text,onend,onerr,true);},120);}
+   else{noSoundHint();if(onerr)onerr();else if(onend)onend();}};
+  u.onstart=function(){wasSpeaking=true;};
+  u.onend=function(){finish(true);};
+  u.onerror=function(e){var er=e&&e.error;
+   if(er==="interrupted"||er==="canceled"){if(seq===speakSeq)wasSpeaking=false;return;}
+   finish(false);};
+  wasSpeaking=true;
+  try{speechSynthesis.speak(u);}catch(e){finish(false);return;}
+  /* iOS偶发onend不触发，熏听会卡住：超时兜底推进 */
+  setTimeout(function(){finish(true);},Math.min(20000,text.length*320+3500));};
+ /* cancel后立刻speak会被iOS吞掉首句：刚cancel过才短延迟，否则点击内同步发音 */
+ var sinceCancel=Date.now()-lastCancelAt;
+ if(needCancel||sinceCancel<80)setTimeout(doSpeak,70);else doSpeak();}
+function speakWS(w){speak(w[0]+". "+w[3]);}
+function stopSpeak(){speakSeq++;wasSpeaking=false;lastCancelAt=Date.now();
+ if("speechSynthesis" in window){try{speechSynthesis.cancel();}catch(e){}}}
+/* 任意首次触摸先resume+加载语音列表（不发声，不打扰） */
+document.addEventListener("pointerdown",function(){pickVoice();
+ if("speechSynthesis" in window){try{speechSynthesis.resume();}catch(e){}}},{once:true});
 function applySkin(){document.body.setAttribute("data-skin",S.skin);}
 function render(html){stopSpeak();$("app").innerHTML=html;window.scrollTo(0,0);}
-
-/* ---------- 欢迎 / 选年龄 ---------- */
-function showWelcome(){render('<div class="center" style="padding-top:8vh"><div class="fox">🦊</div>'+
- '<h1>Hello! 你好呀！</h1><p class="sub">我是小狐狸老师，我们一起玩英语吧！</p>'+
- '<button class="bigbtn" onclick="showAge()">▶ 开始玩</button>'+
- '<p class="small">本地离线版：不用联网，进度保存在这台手机里。<br>发音用手机自带的英文语音，第一次点读如果没声音，请检查媒体音量。</p></div>');}
-function showAge(){render('<div class="center"><div class="fox" style="font-size:64px">🦊</div><h1>你几岁啦？</h1></div>'+
- '<button class="bigbtn" onclick="setAge(\'4-5\')">4–5 岁<br><span style="font-size:16px;font-weight:400">看图听音 · 点读模仿，不拼写</span></button>'+
- '<button class="bigbtn alt" onclick="setAge(\'6-7\')">6–7 岁<br><span style="font-size:16px;font-weight:400">短句认读 · 字母拼写</span></button>'+
- (S.age?'<button class="btn" onclick="showHome()">← 返回首页</button>':'')+
- '<p class="small center">选好会记住，下次打开直接进首页；家长可在首页切换。</p>');}
-function setAge(a){S.age=a;save();markDay();showHome();}
-
-/* ---------- 首页 ---------- */
-function todayTheme(){var d=new Date();var n=Math.floor((d-new Date(d.getFullYear(),0,0))/864e5);return themes()[n%themes().length];}
-function learnedCount(){return Object.keys(S.seen).length;}
 function wrongList(){var out=[];themes().forEach(function(t){t.words.forEach(function(w){
  var k=wkey(t,w);if((S.wrong[k]||0)>(S.right[k]||0))out.push({t:t,w:w,n:S.wrong[k]});});});
  return out.sort(function(a,b){return b.n-a.n;});}
-function dots(t){var done=S.steps[S.age+"/"+t.id]||0;var s="";for(var i=1;i<=4;i++)s+=i<=done?"●":"○";return s;}
-function showHome(){applySkin();var tt=todayTheme();var wl=wrongList();
- var cards=themes().map(function(t){return '<button class="theme" onclick="showTheme(\''+t.id+'\')">'+
-  '<span class="em">'+t.em+'</span><b>'+t.name+'</b><span class="sub">'+t.en+" · "+t.scene+'</span><br>'+
-  '<span class="dots">'+dots(t)+'</span> <span class="sub">'+t.words.length+' 个词</span></button>';}).join("");
+
+/* 欢迎/年龄 */
+function showWelcome(){render('<div class="center" style="padding-top:6vh">'+foxHtml("🦊")+
+ '<h1>Hello! 你好呀！</h1><div class="speech">我是小狐狸！今天带你过一天，<br>一起闯关、集贴纸，好不好？</div>'+
+ '<button class="bigbtn" onclick="showAge();unlockAudio()">▶ 开始冒险</button>'+
+ '<button class="bigbtn alt" onclick="testSound()">🔊 试听声音</button>'+
+ '<p class="small sound-status">点「试听声音」听听小狐狸说话，没声音请关静音开关、调大音量。</p>'+
+ '<p class="small">不用联网，进度保存在这台手机里。发音用手机自带英文语音。</p></div>');}
+function showAge(){render('<div class="center">'+foxHtml("🦊",130)+'<h1>你几岁啦？</h1></div>'+
+ '<button class="bigbtn" onclick="setAge(\'4-5\');unlockAudio()">4–5 岁<br><span style="font-size:16px;font-weight:400">看图听音 · 点读模仿，不拼写</span></button>'+
+ '<button class="bigbtn alt" onclick="setAge(\'6-7\');unlockAudio()">6–7 岁<br><span style="font-size:16px;font-weight:400">短句认读 · 字母拼写</span></button>'+
+ (S.age?'<button class="btn" onclick="showHome()">← 返回</button>':'')+
+ '<p class="small center">选好会记住，下次打开直接继续冒险。</p>');}
+function setAge(a){S.age=a;save();markDay();showHome();}
+
+/* 首页：冒险地图+贴纸册 */
+function showHome(){applySkin();var lvs=levels(),wl=wrongList();
+ var next=lvs.filter(function(l){return !S.levels[S.age+"/"+l.theme.id];})[0]||lvs[0];
+ var cards=lvs.map(function(l){var done=S.levels[S.age+"/"+l.theme.id];
+  return '<button class="level'+(done?" done":"")+'" onclick="startLevel('+l.idx+')"><span class="em">'+l.em+'</span>'+
+  '<span><b>第'+(l.idx+1)+'关 · '+l.title+(done?" "+l.sticker:"")+'</b><span class="sub">'+l.intro+'</span></span></button>';}).join("");
+ var stickers=lvs.map(function(l){var got=S.stickers[S.age+"/"+l.theme.id];
+  return '<div class="sticker'+(got?" got":"")+'" title="'+l.title+'">'+(got?l.sticker:"？")+'</div>';}).join("");
  var skins=SKINS.map(function(s){return '<button class="btn'+(S.skin===s[0]?" on":"")+'" onclick="setSkin(\''+s[0]+'\')">'+s[1]+'</button>';}).join("");
- render('<div class="center"><span style="font-size:54px">🦊</span><h1 style="display:inline"> 英语学习乐园</h1></div>'+
- '<div class="stats"><div class="stat"><b>'+S.points+'</b><span>积分</span></div>'+
- '<div class="stat"><b>'+learnedCount()+'</b><span>已学单词</span></div>'+
- '<div class="stat"><b>'+S.days.length+'</b><span>一起玩了(天)</span></div>'+
- '<div class="stat"><b>'+(S.age==="6-7"?"6–7":"4–5")+'岁</b><span>年龄档</span></div></div>'+
- '<div class="card"><h3 style="margin-top:0">🌞 今日成长计划</h3><p class="sub">今天学「'+tt.name+" · "+tt.scene+'」<br>句型：<b>'+esc(tt.pattern)+"</b> "+esc(tt.patternCn)+"<br>核心词："+
- tt.words.slice(0,6).map(function(w){return w[0];}).join(" · ")+'</p>'+
- '<button class="bigbtn" onclick="showTheme(\''+tt.id+'\')">开始今日微课</button>'+
- '<button class="btn" onclick="showListen(\'today\')">🎧 熏听今日内容</button>'+
- (wl.length?'<button class="btn" onclick="startReview()">🔁 今日复习（'+wl.length+' 个常错词）</button>':'')+'</div>'+
- '<h2>🗺️ 一天的探险地图</h2><div class="grid">'+cards+'</div>'+
+ var outfitTip=OUTFITS.filter(function(o){return stickerCount()<o[0];})[0];
+ render('<div class="center">'+foxHtml("🦊",150)+'<h1>小狐狸的一天</h1>'+
+ '<p class="sub">贴纸 '+stickerCount()+'/'+lvs.length+' · 已学 '+Object.keys(S.seen).length+' 词 · 一起玩了 '+S.days.length+' 天'+
+ (outfitTip?' · 再集 '+(outfitTip[0]-stickerCount())+' 张贴纸解锁'+outfitTip[1]+outfitTip[2]:" · 装扮全解锁啦👑")+'</p></div>'+
+ '<button class="bigbtn" onclick="startLevel('+next.idx+')">▶ 继续冒险：第'+(next.idx+1)+'关 '+next.title+'</button>'+
+ '<button class="bigbtn alt" onclick="testSound()">🔊 试听声音</button>'+
+ '<p class="small center sound-status">没声音？先点试听，再关静音开关、调大音量。</p>'+
+ (wl.length?'<button class="bigbtn alt" onclick="startReviewGame()">🎮 小游戏复习（'+wl.length+' 个词）</button>':'')+
+ '<button class="btn" onclick="showListen(\'today\')">🎧 熏听</button>'+
+ '<button class="btn" onclick="showListen(\'wake\')">🌅 叫早</button>'+
+ '<button class="btn" onclick="showListen(\'sleep\')">🌙 睡前</button>'+
+ '<h2>🗺️ 冒险地图</h2>'+cards+
+ '<h2>📖 我的贴纸册</h2><div class="stickers">'+stickers+'</div>'+
  '<h2>🎨 换个样子</h2><div>'+skins+'</div>'+
- '<h2>⚙️ 家长设置</h2><div>'+
- '<button class="btn" onclick="showAge()">切换年龄档</button>'+
+ '<h2>⚙️ 家长设置</h2><div><button class="btn" onclick="showAge()">切换年龄档（现在 '+(S.age==="6-7"?"6–7":"4–5")+' 岁）</button>'+
  '<button class="btn" onclick="toggleSlow()">发音：'+(S.slow?"慢速":"正常速")+'</button>'+
- '<button class="btn" onclick="showListen(\'wake\')">🌅 叫早熏听</button>'+
- '<button class="btn" onclick="showListen(\'sleep\')">🌙 睡前熏听</button>'+
  '<button class="btn" onclick="showParent()">👨‍👩‍👧 家长角</button></div>'+
- '<p class="small">四步学法：①认识（点读）→ ②听懂（听音选图）→ ③读懂（看图选词'+(S.age==="6-7"?"、补字母、拼写":"")+'）→ ④说出来（跟读句型）。答错不扣分，慢慢来。</p>');}
+ '<p class="small">每关约3分钟、4个词：帮小狐狸认识→听懂→读懂→说出来，再玩一个小游戏得贴纸。点错不扣分。</p>');}
 function setSkin(s){S.skin=s;save();showHome();}
 function toggleSlow(){S.slow=!S.slow;save();showHome();}
 
-/* ---------- 主题页 ---------- */
-var STEPNAMES=[["👀","认识","点一点，听一听"],["👂","听懂","听声音，找图片"],
- ["📖","读懂","看图片，认单词"],["🗣️","说出来","跟我一起说"]];
-function showTheme(id){var t=themeById(id);var done=S.steps[S.age+"/"+t.id]||0;
- var btns=STEPNAMES.map(function(s,i){var n=i+1;var locked=n>done+1;
-  return '<button class="stepbtn" '+(locked?"disabled":"")+' onclick="startStep(\''+t.id+"',"+n+')">'+
-  '<span class="n">'+s[0]+'</span><span>第'+n+"步 "+s[1]+'<br><span class="sub" style="font-weight:400">'+s[2]+
-  (n<=done?" · 已完成 ⭐":locked?" · 先完成上一步":"")+"</span></span></button>";}).join("");
- render('<div class="topbar"><button class="back" onclick="showHome()">← 首页</button><h2 style="margin:0">'+t.em+" "+t.name+'</h2></div>'+
- '<p class="sub">'+t.en+" · "+t.scene+" · "+t.words.length+' 个词</p>'+
- '<div class="card center"><div style="font-size:22px;font-weight:700">'+esc(t.pattern)+'</div><div class="sub">'+esc(t.patternCn)+
- '</div><button class="btn" onclick="speak(\''+t.pattern.replace(/'/g,"\\'")+'\')">🔊 听句型</button></div>'+btns+
- '<p class="small">一步一步来，不跳步：认识了再听懂，听懂了再读懂，最后说出来。</p>');}
-function completeStep(t,n){var k=S.age+"/"+t.id;if((S.steps[k]||0)<n){S.steps[k]=n;award("step/"+k+"/"+n,20);}save();markDay();}
-function stepDone(t,n){completeStep(t,n);
- render('<div class="center" style="padding-top:10vh"><div style="font-size:90px">⭐🎉</div><h1>太棒啦！</h1>'+
- '<p class="sub">「'+t.name+"」第"+n+"步「"+STEPNAMES[n-1][1]+'」完成，积分 '+S.points+'</p>'+
- (n<4?'<button class="bigbtn" onclick="startStep(\''+t.id+"',"+(n+1)+')">下一步：'+STEPNAMES[n][1]+'</button>'
-      :'<button class="bigbtn" onclick="showHome()">回首页选新主题</button>')+
- '<button class="btn" onclick="showTheme(\''+t.id+'\')">回到主题</button></div>');
- speak("Great job!");}
-function startStep(id,n){var t=themeById(id);
- if(n===1)step1(t);else if(n===2)startQuiz(t,2);else if(n===3)step3(t);else step4(t);}
-
-/* 第1步 认识 */
-function step1(t){var tapped={};
- var cards=t.words.map(function(w,i){return '<button class="wcard" id="wc'+i+'" onclick="tapCard(\''+t.id+"',"+i+')">'+
+/* 关卡流程 */
+var G=null;
+function startLevel(idx){var lv=levels()[idx];G={lv:lv,words:levelWords(lv),step:0};
+ render('<div class="topbar"><button class="back" onclick="showHome()">← 地图</button><h2 style="margin:0">第'+(idx+1)+'关 '+lv.title+'</h2></div>'+
+ '<div class="center">'+foxHtml(lv.face)+'</div>'+
+ '<div class="speech center">'+lv.intro+'<br><b>'+esc(lv.theme.pattern)+'</b> '+esc(lv.theme.patternCn)+
+ '<br><button class="btn" onclick="speak(G.lv.theme.pattern)">🔊 听一听</button></div>'+
+ '<button class="bigbtn" onclick="stepFeed()">出发！▶</button>');
+ speak(lv.theme.pattern);}
+function stageHead(title,prog){return '<div class="topbar"><button class="back" onclick="showHome()">← 地图</button><h2 style="margin:0">'+title+'</h2></div>'+
+ '<div class="progress"><i style="width:'+prog+'%"></i></div><div class="center">'+foxHtml(G.lv.face,120)+'</div>';}
+/* 认识：点图给小狐狸 */
+function stepFeed(){G.tapped={};
+ var cards=G.words.map(function(w,i){return '<button class="wcard" id="wc'+i+'" onclick="tapFeed('+i+')">'+
   '<div class="em">'+w[4]+'</div><div class="w">'+esc(w[0])+'</div><div class="m">'+esc(w[1])+'</div></button>';}).join("");
- render('<div class="topbar"><button class="back" onclick="showTheme(\''+t.id+'\')">← 返回</button><h2 style="margin:0">👀 第1步 认识</h2></div>'+
- '<p class="sub">点一点每张图片，听听它怎么读。</p><div class="wordgrid">'+cards+'</div>'+
- '<button class="bigbtn" id="s1done" disabled onclick="stepDone(themeById(\''+t.id+'\'),1)">我都认识啦 ✓</button>');
- window._tapped=tapped;window._t1=t;}
-function tapCard(id,i){var t=themeById(id),w=t.words[i];speakWordSentence(w);
- S.seen[wkey(t,w)]=1;award("seen/"+wkey(t,w),5);save();
- $("wc"+i).classList.add("done");window._tapped[i]=1;
- if(Object.keys(window._tapped).length>=t.words.length)$("s1done").disabled=false;}
-
-/* 第2步 听懂 / 复习（通用选择题） */
-var Q=null;
-function startQuiz(t,step){var items=shuffle(t.words.map(function(w){return{t:t,w:w};}));
- Q={t:t,step:step,queue:items,total:items.length,done:0,mode:"listen"};quizNext();}
-function startReview(){var wl=wrongList();if(!wl.length){showHome();return;}
- Q={t:null,step:0,queue:shuffle(wl.slice(0,8)),total:Math.min(8,wl.length),done:0,mode:"listen"};quizNext();}
-function quizNext(){if(!Q.queue.length){var t=Q.t,step=Q.step;Q=null;
-  if(step===2)stepDone(t,2);else render('<div class="center" style="padding-top:10vh"><div style="font-size:90px">⭐</div><h1>复习完成！</h1><button class="bigbtn" onclick="showHome()">回首页</button></div>');
-  return;}
- Q.cur=Q.queue[0];var pool=Q.cur.t.words.filter(function(w){return w[0]!==Q.cur.w[0];});
- var nOpt=S.age==="6-7"?4:3;var opts=shuffle([Q.cur.w].concat(shuffle(pool).slice(0,nOpt-1)));
- Q.opts=opts;Q.locked=false;
- var html=opts.map(function(w,i){return '<button class="opt" id="opt'+i+'" onclick="quizPick('+i+')"><div class="em">'+w[4]+'</div></button>';}).join("");
- render('<div class="topbar"><button class="back" onclick="quitQuiz()">← 返回</button><h2 style="margin:0">👂 '+(Q.step===2?"第2步 听懂":"今日复习")+'</h2></div>'+
- '<div class="progress"><i style="width:'+Math.round(Q.done/Q.total*100)+'%"></i></div>'+
- '<p class="sub center">听一听，点出你听到的图片（'+(Q.done+1)+"/"+Q.total+'）</p>'+
- '<div class="center"><button class="btn" style="font-size:20px;padding:16px 28px" onclick="speak(Q.cur.w[0])">🔊 再听一次</button></div>'+
- '<div class="feedback" id="fb"></div><div class="grid">'+html+'</div>');
- setTimeout(function(){if(Q)speak(Q.cur.w[0]);},350);}
-function quitQuiz(){var t=Q&&Q.t;Q=null;if(t)showTheme(t.id);else showHome();}
-function quizPick(i){if(!Q||Q.locked)return;var w=Q.opts[i],cur=Q.cur,k=wkey(cur.t,cur.w);
- if(w[0]===cur.w[0]){Q.locked=true;$("opt"+i).classList.add("good");
-  $("fb").textContent="🎉 对啦！"+cur.w[0]+" "+cur.w[1];
+ render(stageHead("🦊 点一点，给小狐狸",15)+
+ '<div class="speech center">点每张图片，听听它怎么读，小狐狸会收到哦！</div><div class="grid">'+cards+'</div>'+
+ '<button class="bigbtn" id="nextBtn" disabled onclick="stepListen()">都认识啦，下一步 ▶</button>');}
+function tapFeed(i){var w=G.words[i];speakWS(w);flyStar(w[4]);foxReact("good");
+ S.seen[wkey(G.lv.theme,w)]=1;award("seen/"+wkey(G.lv.theme,w),5);save();
+ $("wc"+i).classList.add("done","pop");G.tapped[i]=1;
+ if(Object.keys(G.tapped).length>=G.words.length)$("nextBtn").disabled=false;}
+/* 听懂：帮小狐狸找东西 */
+function stepListen(){G.queue=shuffle(G.words.map(function(w){return{t:G.lv.theme,w:w};}));
+ G.total=G.queue.length;G.done=0;G.after="read";listenNext();}
+function listenNext(){if(!G.queue.length){if(G.after==="read")stepRead();else gameDone();return;}
+ G.cur=G.queue[0];G.locked=false;
+ var pool=G.lv.theme.words.filter(function(w){return w[0]!==G.cur.w[0];});
+ var nOpt=S.age==="6-7"?4:3;
+ G.opts=shuffle([G.cur.w].concat(shuffle(pool).slice(0,nOpt-1)));
+ render(stageHead("👂 帮小狐狸找一找",35)+
+ '<div class="speech center">小狐狸想要一个东西，听听是哪个？<br><button class="btn" onclick="speak(G.cur.w[0])">🔊 再听一次</button></div>'+
+ '<div class="feedback" id="fb"></div><div class="grid">'+
+ G.opts.map(function(w,i){return '<button class="opt" id="opt'+i+'" onclick="listenPick('+i+')"><div class="em">'+w[4]+'</div></button>';}).join("")+'</div>');
+ speak(G.cur.w[0]);}
+function listenPick(i){if(!G||G.locked)return;var w=G.opts[i],cur=G.cur,k=wkey(cur.t,cur.w);
+ if(w[0]===cur.w[0]){G.locked=true;$("opt"+i).classList.add("done","pop");foxReact("good");flyStar("⭐");
+  $("fb").textContent="🎉 找到啦！"+cur.w[0]+" "+cur.w[1];
   S.right[k]=(S.right[k]||0)+1;S.seen[k]=1;award("listen/"+k,10);save();speak(cur.w[0]+". Great!");
-  Q.queue.shift();Q.done++;setTimeout(quizNext,1100);}
- else{$("opt"+i).classList.add("bad");S.wrong[k]=(S.wrong[k]||0)+1;save();
-  var rightIdx=Q.opts.indexOf(cur.w);$("opt"+rightIdx).classList.add("good");
-  $("fb").textContent="没关系，再听一次："+cur.w[0]+" 是"+cur.w[1]+"，点绿色的那张吧";
-  speak(cur.w[0]);Q.locked=true;Q.queue.push(Q.queue.shift());setTimeout(quizNext,1800);}}
-
-/* 第3步 读懂 */
-function step3(t){var items=shuffle(t.words.map(function(w){return{t:t,w:w};}));
- Q={t:t,step:3,queue:items,total:items.length,done:0};readNext();}
-function readNext(){if(!Q.queue.length){var t=Q.t;Q=null;stepDone(t,3);return;}
- Q.cur=Q.queue[0];var w=Q.cur.w;Q.locked=false;
- var single=/^[a-z]+$/.test(w[0]);
- var kind="choice";
- if(S.age==="6-7"&&single&&w[0].length>=3)kind=(Q.done%3===1)?"fill":(Q.done%3===2&&w[0].length<=6)?"spell":"choice";
- Q.kind=kind;
- var head='<div class="topbar"><button class="back" onclick="quitQuiz()">← 返回</button><h2 style="margin:0">📖 第3步 读懂</h2></div>'+
-  '<div class="progress"><i style="width:'+Math.round(Q.done/Q.total*100)+'%"></i></div>';
- if(kind==="choice"){var pool=Q.cur.t.words.filter(function(x){return x[0]!==w[0];});
-  var opts=shuffle([w].concat(shuffle(pool).slice(0,2)));Q.opts=opts;
-  render(head+'<div class="center"><div style="font-size:110px">'+w[4]+'</div><p class="sub">哪个是它的英文名字？（'+w[1]+'）</p></div>'+
-   '<div class="feedback" id="fb"></div>'+opts.map(function(o,i){
-    return '<button class="opt" id="opt'+i+'" onclick="readPick('+i+')">'+esc(o[0])+'</button>';}).join(""));
- }else if(kind==="fill"){var pos=1+Math.floor(Math.random()*(w[0].length-1));Q.pos=pos;
-  var letters=shuffle([w[0][pos]].concat(shuffle("abcdefghijklmnopqrstuvwxyz".split("").filter(function(c){return c!==w[0][pos];})).slice(0,2)));
-  Q.opts=letters;
-  var shown=w[0].split("").map(function(c,i){return '<span class="letter'+(i===pos?"":" filled")+'">'+(i===pos?"?":c)+'</span>';}).join("");
-  render(head+'<div class="center"><div style="font-size:80px">'+w[4]+'</div><p class="sub">'+w[1]+'，中间少了哪个字母？</p><div>'+shown+'</div></div>'+
+  G.queue.shift();G.done++;setTimeout(listenNext,1100);}
+ else{$("opt"+i).classList.add("bad");foxReact("bad");S.wrong[k]=(S.wrong[k]||0)+1;save();
+  $("opt"+G.opts.indexOf(cur.w)).classList.add("done");
+  $("fb").textContent="小狐狸摇摇头：Try again! 它是 "+cur.w[0]+"（"+cur.w[1]+"）";
+  speak("Try again. "+cur.w[0]);G.locked=true;G.queue.push(G.queue.shift());setTimeout(listenNext,1900);}}
+/* 读懂 */
+function stepRead(){G.queue=shuffle(G.words.map(function(w){return{t:G.lv.theme,w:w};}));
+ G.total=G.queue.length;G.done=0;readNext();}
+function readNext(){if(!G.queue.length){stepSpeak();return;}
+ G.cur=G.queue[0];G.locked=false;var w=G.cur.w;
+ var kind="choice",single=/^[a-z]+$/.test(w[0]);
+ if(S.age==="6-7"&&single&&w[0].length>=3)kind=(G.done%3===1)?"fill":(G.done%3===2&&w[0].length<=6)?"spell":"choice";
+ G.kind=kind;var head=stageHead("📖 这是哪个词？",55);
+ if(kind==="choice"){var pool=G.lv.theme.words.filter(function(x){return x[0]!==w[0];});
+  G.opts=shuffle([w].concat(shuffle(pool).slice(0,2)));
+  render(head+'<div class="center"><div style="font-size:110px" class="pop">'+w[4]+'</div><p class="sub">小狐狸指着它（'+w[1]+'），哪个是它的英文名字？</p></div>'+
+   '<div class="feedback" id="fb"></div>'+G.opts.map(function(o,i){
+    return '<button class="opt" id="opt'+i+'" onclick="readPick('+i+')" style="margin:8px 0">'+esc(o[0])+'</button>';}).join(""));
+ }else if(kind==="fill"){var pos=1+Math.floor(Math.random()*(w[0].length-1));G.pos=pos;
+  G.opts=shuffle([w[0][pos]].concat(shuffle("abcdefghijklmnopqrstuvwxyz".split("").filter(function(c){return c!==w[0][pos];})).slice(0,2)));
+  render(head+'<div class="center"><div style="font-size:80px">'+w[4]+'</div><p class="sub">'+w[1]+'，中间少了哪个字母？</p><div>'+
+   w[0].split("").map(function(c,i){return '<span class="letter'+(i===pos?"":" filled")+'">'+(i===pos?"?":c)+'</span>';}).join("")+'</div></div>'+
    '<div class="feedback" id="fb"></div><div class="grid" style="grid-template-columns:1fr 1fr 1fr">'+
-   letters.map(function(c,i){return '<button class="opt" id="opt'+i+'" onclick="readPick('+i+')">'+c+'</button>';}).join("")+'</div>');
- }else{Q.built="";var bank=shuffle(w[0].split(""));Q.bank=bank;
+   G.opts.map(function(c,i){return '<button class="opt" id="opt'+i+'" onclick="readPick('+i+')">'+c+'</button>';}).join("")+'</div>');
+ }else{G.built="";G.bank=shuffle(w[0].split(""));
   render(head+'<div class="center"><div style="font-size:80px">'+w[4]+'</div><p class="sub">'+w[1]+'，按顺序点字母拼出来</p>'+
    '<div id="slots">'+w[0].split("").map(function(){return '<span class="letter">·</span>';}).join("")+'</div></div>'+
    '<div class="feedback" id="fb"></div><div class="center">'+
-   bank.map(function(c,i){return '<button class="btn" id="bank'+i+'" style="font-size:24px;min-width:56px" onclick="spellPick('+i+')">'+c+'</button>';}).join("")+'</div>'+
-   '<div class="center"><button class="btn" onclick="speak(Q.cur.w[0])">🔊 听一听</button></div>');}}
-function readRight(){var k=wkey(Q.cur.t,Q.cur.w);S.right[k]=(S.right[k]||0)+1;S.seen[k]=1;
- award("read/"+k,10);save();Q.queue.shift();Q.done++;setTimeout(readNext,1100);}
-function readWrong(msg){var k=wkey(Q.cur.t,Q.cur.w);S.wrong[k]=(S.wrong[k]||0)+1;save();
- $("fb").textContent=msg;speak(Q.cur.w[0]);}
-function readPick(i){if(!Q||Q.locked)return;var w=Q.cur.w;
- if(Q.kind==="choice"){if(Q.opts[i][0]===w[0]){Q.locked=true;$("opt"+i).classList.add("good");
+   G.bank.map(function(c,i){return '<button class="btn" id="bank'+i+'" style="font-size:24px;min-width:56px" onclick="spellPick('+i+')">'+c+'</button>';}).join("")+'</div>'+
+   '<div class="center"><button class="btn" onclick="speak(G.cur.w[0])">🔊 听一听</button></div>');}}
+function readRight(){var k=wkey(G.cur.t,G.cur.w);S.right[k]=(S.right[k]||0)+1;S.seen[k]=1;
+ award("read/"+k,10);save();foxReact("good");flyStar("⭐");G.queue.shift();G.done++;setTimeout(readNext,1100);}
+function readWrong(msg){var k=wkey(G.cur.t,G.cur.w);S.wrong[k]=(S.wrong[k]||0)+1;save();
+ foxReact("bad");$("fb").textContent=msg;speak("Try again. "+G.cur.w[0]);}
+function readPick(i){if(!G||G.locked)return;var w=G.cur.w;
+ if(G.kind==="choice"){if(G.opts[i][0]===w[0]){G.locked=true;$("opt"+i).classList.add("done","pop");
    $("fb").textContent="🎉 对啦！"+w[0];speak(w[0]);readRight();}
-  else{$("opt"+i).classList.add("bad");$("opt"+Q.opts.indexOf(w)).classList.add("good");
-   readWrong("没关系，它是 "+w[0]+"，记住它，等会儿还会出现");Q.locked=true;Q.queue.push(Q.queue.shift());setTimeout(readNext,1800);}}
- else{if(Q.opts[i]===w[0][Q.pos]){Q.locked=true;$("opt"+i).classList.add("good");
+  else{$("opt"+i).classList.add("bad");$("opt"+G.opts.indexOf(w)).classList.add("done");
+   readWrong("Try again! 它是 "+w[0]+"，等会儿还会出现");G.locked=true;G.queue.push(G.queue.shift());setTimeout(readNext,1900);}}
+ else{if(G.opts[i]===w[0][G.pos]){G.locked=true;$("opt"+i).classList.add("done","pop");
    $("fb").textContent="🎉 对啦！"+w[0];speak(w[0]);readRight();}
-  else{$("opt"+i).classList.add("bad");readWrong("再想想，听听它的读音");}}}
-function spellPick(i){if(!Q||Q.locked)return;var w=Q.cur.w,c=Q.bank[i];
- if(c===w[0][Q.built.length]){Q.built+=c;$("bank"+i).disabled=true;$("bank"+i).style.opacity=.3;
+  else{$("opt"+i).classList.add("bad");readWrong("Try again! 再听听它的读音");}}}
+function spellPick(i){if(!G||G.locked)return;var w=G.cur.w,c=G.bank[i];
+ if(c===w[0][G.built.length]){G.built+=c;$("bank"+i).disabled=true;$("bank"+i).style.opacity=.3;
   $("slots").innerHTML=w[0].split("").map(function(_,j){
-   return '<span class="letter'+(j<Q.built.length?" filled":"")+'">'+(j<Q.built.length?Q.built[j]:"·")+'</span>';}).join("");
-  if(Q.built===w[0]){Q.locked=true;$("fb").textContent="🎉 拼对啦！"+w[0];speak(w[0]);readRight();}}
- else{readWrong("这个字母不对哦，再听一次");}}
-
-/* 第4步 说出来 */
-var SP=null;
-function step4(t){SP={t:t,i:0};speakNext();}
-function speakNext(){var t=SP.t;
- if(SP.i>=t.words.length){var tt=t;SP=null;stepDone(tt,4);return;}
- var w=t.words[SP.i];
- render('<div class="topbar"><button class="back" onclick="SP=null;showTheme(\''+t.id+'\')">← 返回</button><h2 style="margin:0">🗣️ 第4步 说出来</h2></div>'+
- '<div class="progress"><i style="width:'+Math.round(SP.i/t.words.length*100)+'%"></i></div>'+
- '<div class="center"><div style="font-size:120px">'+w[4]+'</div>'+
+   return '<span class="letter'+(j<G.built.length?" filled":"")+'">'+(j<G.built.length?G.built[j]:"·")+'</span>';}).join("");
+  if(G.built===w[0]){G.locked=true;$("fb").textContent="🎉 拼对啦！"+w[0];speak(w[0]);readRight();}}
+ else readWrong("Try again! 这个字母不对哦");}
+/* 说出来 */
+function stepSpeak(){G.i=0;speakNext();}
+function speakNext(){if(G.i>=G.words.length){miniGame();return;}
+ var w=G.words[G.i];
+ render(stageHead("🗣️ 跟小狐狸一起说",75)+
+ '<div class="center"><div style="font-size:110px" class="pop">'+w[4]+'</div>'+
  '<div style="font-size:34px;font-weight:800">'+esc(w[0])+'</div><div class="sub">'+esc(w[1])+'</div>'+
  '<div class="card"><div style="font-size:22px;font-weight:700">'+esc(w[3])+'</div>'+
- '<button class="btn" onclick="speakWordSentence(SP.t.words[SP.i])">🔊 听示范</button></div>'+
- '<p class="sub">先听一遍，再大声跟读单词和句子。<br>读好了就点下面的大按钮（不用录音，不打分）。</p>'+
+ '<button class="btn" onclick="speakWS(G.words[G.i])">🔊 听小狐狸说</button></div>'+
+ '<p class="sub">大声跟读，读完小狐狸给你鼓掌👏（不用录音，不打分）</p>'+
  '<button class="bigbtn" onclick="speakDone()">🎤 我读好啦</button>'+
  '<button class="btn" onclick="speakDone()">家长确认：他说出来了</button></div>');
- setTimeout(function(){if(SP)speakWordSentence(w);},350);}
-function speakDone(){var w=SP.t.words[SP.i],k=wkey(SP.t,w);
- S.seen[k]=1;award("speak/"+k,10);save();SP.i++;speakNext();}
+ speakWS(w);}
+function speakDone(){var w=G.words[G.i],k=wkey(G.lv.theme,w);
+ S.seen[k]=1;award("speak/"+k,10);save();confetti();speak("Great job!");G.i++;setTimeout(speakNext,950);}
+/* 小游戏轮换：喂小动物/翻牌配对/听音找图 */
+function miniGame(){var kind=G.lv.idx%3;
+ if(kind===0)gameFeed();else if(kind===1)gameFlip();else gameFind();}
+function gameFeed(){G.queue=shuffle(G.words.map(function(w){return{t:G.lv.theme,w:w};}));G.done=0;G.after="game";feedNext();}
+function feedNext(){if(!G.queue.length){gameDone();return;}
+ G.cur=G.queue[0];G.locked=false;
+ var pool=G.lv.theme.words.filter(function(w){return w[0]!==G.cur.w[0];});
+ G.opts=shuffle([G.cur.w].concat(shuffle(pool).slice(0,2)));
+ render(stageHead("🎮 小游戏：喂小动物",90)+
+ '<div class="speech center">小动物饿啦！它想吃 <b>'+esc(G.cur.w[0])+'</b>（'+esc(G.cur.w[1])+'），点对喂给它<br><button class="btn" onclick="speak(G.cur.w[0])">🔊 听一听</button></div>'+
+ '<div class="feedback" id="fb"></div><div class="grid" style="grid-template-columns:1fr 1fr 1fr">'+
+ G.opts.map(function(w,i){return '<button class="opt" id="opt'+i+'" onclick="feedPick('+i+')"><div class="em" style="font-size:52px">'+w[4]+'</div></button>';}).join("")+'</div>');
+ speak(G.cur.w[0]);}
+function feedPick(i){if(!G||G.locked)return;var cur=G.cur,k=wkey(cur.t,cur.w);
+ if(G.opts[i][0]===cur.w[0]){G.locked=true;$("opt"+i).classList.add("done","pop");foxReact("good");flyStar(cur.w[4]);
+  $("fb").textContent="😋 啊呜，好吃！"+cur.w[0];
+  S.right[k]=(S.right[k]||0)+1;award("game/"+k,10);save();speak(cur.w[0]+". Yummy!");
+  G.queue.shift();setTimeout(feedNext,1100);}
+ else{$("opt"+i).classList.add("bad");foxReact("bad");S.wrong[k]=(S.wrong[k]||0)+1;save();
+  $("fb").textContent="小动物摇摇头：Try again!";speak("Try again.");}}
+function gameFlip(){var pairs=shuffle(G.words).slice(0,3);
+ var cards=[];pairs.forEach(function(w){cards.push({w:w,label:w[4]});cards.push({w:w,label:w[0]});});
+ G.flip=shuffle(cards);G.open=[];G.matched=0;
+ render(stageHead("🎮 小游戏：翻牌配对",90)+
+ '<div class="speech center">翻开两张牌，图片和单词是一对就配对成功！</div>'+
+ '<div class="feedback" id="fb"></div><div class="flipgrid">'+
+ G.flip.map(function(c,i){return '<button class="flip" id="flip'+i+'" onclick="flipPick('+i+')">？</button>';}).join("")+'</div>');}
+function flipPick(i){var el=$("flip"+i);if(el.classList.contains("open")||G.open.length>=2)return;
+ el.classList.add("open");el.textContent=G.flip[i].label;speak(G.flip[i].w[0]);G.open.push(i);
+ if(G.open.length===2){var a=G.open[0],b=G.open[1];
+  if(G.flip[a].w[0]===G.flip[b].w[0]&&a!==b){G.matched++;
+   $("flip"+a).classList.add("matched");$("flip"+b).classList.add("matched");
+   foxReact("good");flyStar("⭐");$("fb").textContent="🎉 配对成功！"+G.flip[a].w[0];
+   award("game/"+wkey(G.lv.theme,G.flip[a].w),10);save();G.open=[];
+   if(G.matched>=3)setTimeout(gameDone,1100);}
+  else{foxReact("bad");$("fb").textContent="Try again! 记住它们的位置哦";
+   setTimeout(function(){[a,b].forEach(function(j){$("flip"+j).classList.remove("open");$("flip"+j).textContent="？";});G.open=[];},1100);}}}
+function gameFind(){G.queue=shuffle(G.words.map(function(w){return{t:G.lv.theme,w:w};}));G.done=0;G.after="game";findNext();}
+function findNext(){if(!G.queue.length){gameDone();return;}
+ G.cur=G.queue[0];G.locked=false;
+ var pool=shuffle(G.lv.theme.words.filter(function(w){return w[0]!==G.cur.w[0];})).slice(0,5);
+ G.opts=shuffle([G.cur.w].concat(pool));
+ render(stageHead("🎮 小游戏：听音找图",90)+
+ '<div class="speech center">听声音，在图里找到它！<br><button class="btn" onclick="speak(G.cur.w[0])">🔊 再听一次</button></div>'+
+ '<div class="feedback" id="fb"></div><div class="grid" style="grid-template-columns:1fr 1fr 1fr">'+
+ G.opts.map(function(w,i){return '<button class="opt" id="opt'+i+'" onclick="findPick('+i+')"><div class="em" style="font-size:52px">'+w[4]+'</div></button>';}).join("")+'</div>');
+ speak(G.cur.w[0]);}
+function findPick(i){if(!G||G.locked)return;var cur=G.cur,k=wkey(cur.t,cur.w);
+ if(G.opts[i][0]===cur.w[0]){G.locked=true;$("opt"+i).classList.add("done","pop");foxReact("good");flyStar("⭐");
+  $("fb").textContent="🎉 找到啦！"+cur.w[0];
+  S.right[k]=(S.right[k]||0)+1;award("game/"+k,10);save();speak(cur.w[0]+". Great!");
+  G.queue.shift();setTimeout(findNext,1100);}
+ else{$("opt"+i).classList.add("bad");foxReact("bad");S.wrong[k]=(S.wrong[k]||0)+1;save();
+  $("fb").textContent="Try again! 再听一次";speak("Try again. "+cur.w[0]);}}
+/* 过关奖励 */
+function gameDone(){if(G.review){render('<div class="center" style="padding-top:8vh">'+foxHtml("🥳")+'<h1>复习小游戏完成！🎉</h1><button class="bigbtn" onclick="showHome()">回冒险地图</button></div>');confetti();speak("Great job!");G=null;return;}
+var lv=G.lv,key=S.age+"/"+lv.theme.id;
+ var first=!S.levels[key];S.levels[key]=1;S.stickers[key]=lv.sticker;
+ S.plays[key]=(S.plays[key]||0)+1;award("level/"+key,30);save();markDay();
+ var lvs=levels(),next=lvs[lv.idx+1];
+ var outfitTip=OUTFITS.filter(function(o){return stickerCount()===o[0];})[0];
+ render('<div class="center" style="padding-top:4vh">'+foxHtml("🥳")+
+ '<h1>过关啦！🎉</h1><div style="font-size:90px" class="pop">'+lv.sticker+'</div>'+
+ '<p class="sub">得到贴纸「'+lv.title+'」，已放进贴纸册（'+stickerCount()+'/'+lvs.length+'）'+
+ (outfitTip?'<br>🎁 解锁小狐狸装扮：'+outfitTip[1]+outfitTip[2]+'，回首页看看！':"")+
+ '<br>再玩一次这一关，会换另外4个词哦。</p>'+
+ (next?'<button class="bigbtn" onclick="startLevel('+next.idx+')">下一关：第'+(next.idx+1)+'关 '+next.title+' ▶</button>'
+      :'<button class="bigbtn" onclick="showHome()">🏆 一天冒险完成，回地图</button>')+
+ '<button class="btn" onclick="showHome()">回冒险地图</button></div>');
+ confetti();speak("Great job!");G=null;}
+/* 复习小游戏 */
+function startReviewGame(){var wl=wrongList();if(!wl.length){showHome();return;}
+ var first=wl[0];var lv=levels().filter(function(l){return l.theme.id===first.t.id;})[0]||levels()[0];
+ G={lv:lv,words:wl.slice(0,4).map(function(x){return x.w;}),review:true};
+ /* 复习词可能跨主题，临时把主题词池换成复习词保证选项正确 */
+ G.lv={idx:lv.idx,theme:{id:lv.theme.id,words:G.words,pattern:lv.theme.pattern,patternCn:lv.theme.patternCn},
+  em:lv.em,title:"小游戏复习",intro:"",face:"😆",sticker:lv.sticker};
+ miniGameReview();}
+function miniGameReview(){var kind=Math.floor(Math.random()*3);
+ if(kind===0)gameFeed();else if(kind===1)gameFlip();else gameFind();}
 
-/* ---------- 熏听 ---------- */
+/* 熏听 */
 var L=null;
 function listenQueue(kind){var items=[];
- if(kind==="today"){var t=todayTheme();t.words.forEach(function(w){items.push({t:t,w:w});});}
- else if(kind==="wake"){["family","day"].forEach(function(id){var t=null;
-   ["4-5","6-7"].forEach(function(a){THEMES[a].forEach(function(x){if(x.id===id)t=x;});});
-   if(t)t.words.slice(0,6).forEach(function(w){items.push({t:t,w:w});});});}
- else{["feelings","day"].forEach(function(id){var t=null;
-   ["4-5","6-7"].forEach(function(a){THEMES[a].forEach(function(x){if(x.id===id)t=x;});});
-   if(t)t.words.slice(0,6).forEach(function(w){items.push({t:t,w:w});});});}
+ function addTheme(id,n){["4-5","6-7"].forEach(function(a){THEMES[a].forEach(function(t){
+  if(t.id===id)t.words.slice(0,n||8).forEach(function(w){items.push({t:t,w:w});});});});}
+ if(kind==="today"){var lvs=levels();var next=lvs.filter(function(l){return !S.levels[S.age+"/"+l.theme.id];})[0]||lvs[0];
+  next.theme.words.forEach(function(w){items.push({t:next.theme,w:w});});}
+ else if(kind==="wake"){addTheme("family",6);addTheme("day",6);}
+ else{addTheme("feelings",6);addTheme("day",6);}
  return items;}
 function showListen(kind){L={kind:kind,items:listenQueue(kind),i:0,playing:false};
- var title=kind==="today"?"🎧 熏听今日内容":kind==="wake"?"🌅 叫早熏听":"🌙 睡前熏听";
- render('<div class="topbar"><button class="back" onclick="L=null;showHome()">← 首页</button><h2 style="margin:0">'+title+'</h2></div>'+
+ var title=kind==="today"?"🎧 熏听今日冒险":kind==="wake"?"🌅 叫早熏听":"🌙 睡前熏听";
+ render('<div class="topbar"><button class="back" onclick="L=null;showHome()">← 地图</button><h2 style="margin:0">'+title+'</h2></div>'+
  '<p class="sub center">只听就好，不用回答。每个词读两遍，再读句子。</p>'+
  '<div class="listenem" id="lem">🦊</div><div class="center" id="lword" style="font-size:30px;font-weight:800">准备好了吗？</div>'+
  '<div class="center sub" id="lsub"></div><div class="feedback" id="lpos"></div>'+
  '<div class="ctl"><button class="small" onclick="listenMove(-1)">⏮</button>'+
  '<button id="lplay" onclick="listenToggle()">▶</button>'+
  '<button class="small" onclick="listenMove(1)">⏭</button></div>'+
- '<p class="small center">熏听用手机自带英文语音连播；锁屏或切到后台时，多数手机会暂停，回来点播放继续。</p>');}
+ '<p class="small center">锁屏或切后台时多数手机会暂停，回来点播放继续。</p>');}
 function listenShow(){var it=L.items[L.i];$("lem").textContent=it.w[4];
  $("lword").textContent=it.w[0];$("lsub").textContent=it.w[1]+" · "+it.w[3];
  $("lpos").textContent=(L.i+1)+" / "+L.items.length;}
 function listenPlay(){if(!L)return;listenShow();L.playing=true;$("lplay").textContent="⏸";
- var it=L.items[L.i];var my=L;
+ var it=L.items[L.i],my=L;
  speak(it.w[0]+". "+it.w[0]+". "+it.w[3],function(){
   if(L!==my||!L.playing)return;
   if(L.i<L.items.length-1){L.i++;setTimeout(listenPlay,600);}
   else{L.playing=false;$("lplay").textContent="▶";$("lpos").textContent="听完啦 ⭐";speak("Great job!");}});}
-function listenToggle(){if(!L)return;
- if(L.playing){L.playing=false;stopSpeak();$("lplay").textContent="▶";}
- else listenPlay();}
-function listenMove(d){if(!L)return;L.i=Math.max(0,Math.min(L.items.length-1,L.i+d));
+function listenToggle(){if(!L)return;audioUnlocked=true;pickVoice();
+ if(L.playing){L.playing=false;stopSpeak();$("lplay").textContent="▶";}else listenPlay();}
+function listenMove(d){if(!L)return;audioUnlocked=true;L.i=Math.max(0,Math.min(L.items.length-1,L.i+d));
  if(L.playing)listenPlay();else listenShow();}
 
-/* ---------- 家长角 ---------- */
-function showParent(){var wl=wrongList();var learned=[];
+/* 家长角 */
+function showParent(){var wl=wrongList(),learned=[];
  themes().forEach(function(t){t.words.forEach(function(w){if(S.seen[wkey(t,w)])learned.push({t:t,w:w});});});
- var totalRight=0,totalWrong=0;Object.keys(S.right).forEach(function(k){totalRight+=S.right[k];});
- Object.keys(S.wrong).forEach(function(k){totalWrong+=S.wrong[k];});
- var acc=(totalRight+totalWrong)?("答对 "+totalRight+" / 答题 "+(totalRight+totalWrong)):"还没有答题记录";
- var tt=todayTheme();
- render('<div class="topbar"><button class="back" onclick="showHome()">← 首页</button><h2 style="margin:0">👨‍👩‍👧 家长角</h2></div>'+
- '<div class="card"><h3 style="margin-top:0">学习情况</h3><p class="sub">年龄档：'+(S.age==="6-7"?"6–7":"4–5")+' 岁 · 积分 '+S.points+
- ' · 已学 '+learned.length+' 词 · 一起玩了 '+S.days.length+' 天<br>'+acc+'</p>'+
- '<p class="sub">四步学法：认识→听懂→读懂→说出来，不跳步。'+(S.age==="4-5"?"4–5 岁不拼写、词卡不展示音标，音标只在这里给家长陪读。":"6–7 岁读懂步含补字母和简单拼写。")+'</p>'+
- '<p class="sub">🏠 今天在家配合一句：吃饭或喝水时问孩子「'+esc(tt.pattern)+'」，让他指一指或跟读。</p></div>'+
+ var tr=0,tw=0;Object.keys(S.right).forEach(function(k){tr+=S.right[k];});
+ Object.keys(S.wrong).forEach(function(k){tw+=S.wrong[k];});
+ var lvs=levels(),next=lvs.filter(function(l){return !S.levels[S.age+"/"+l.theme.id];})[0]||lvs[0];
+ render('<div class="topbar"><button class="back" onclick="showHome()">← 地图</button><h2 style="margin:0">👨‍👩‍👧 家长角</h2></div>'+
+ '<div class="card"><h3 style="margin-top:0">学习情况</h3><p class="sub">年龄档：'+(S.age==="6-7"?"6–7":"4–5")+' 岁 · 贴纸 '+stickerCount()+'/'+lvs.length+
+ ' · 已学 '+learned.length+' 词 · 一起玩了 '+S.days.length+' 天 · 积分 '+S.points+'（次要）<br>'+
+ ((tr+tw)?("答对 "+tr+" / 答题 "+(tr+tw)):"还没有答题记录")+'</p>'+
+ '<p class="sub">每关四步藏在故事里：点图认识→听音找东西→看图认词'+(S.age==="6-7"?"（含补字母/拼写）":"（只配对，不拼写，词卡无音标）")+'→跟读说出来，再玩小游戏得贴纸。点错只摇头 Try again，不扣分。</p>'+
+ '<p class="sub">🏠 今天在家配合一句：对孩子说「'+esc(next.theme.pattern)+'」，让他指一指或跟读。</p></div>'+
  '<div class="card"><h3 style="margin-top:0">已学单词（'+learned.length+'）</h3>'+
- (learned.length?learned.map(function(x){return '<span class="chip">'+x.w[4]+" "+esc(x.w[0])+" "+esc(x.w[2])+" "+esc(x.w[1])+'</span>';}).join(""):'<p class="sub">还没有，先从今日微课开始吧。</p>')+'</div>'+
+ (learned.length?learned.map(function(x){return '<span class="chip">'+x.w[4]+" "+esc(x.w[0])+" "+esc(x.w[2])+" "+esc(x.w[1])+'</span>';}).join(""):'<p class="sub">还没有，先开始第一关吧。</p>')+'</div>'+
  '<div class="card"><h3 style="margin-top:0">常错词</h3>'+
  (wl.length?wl.map(function(x){return '<span class="chip">'+x.w[4]+" "+esc(x.w[0])+" "+esc(x.w[1])+"（错 "+x.n+' 次）</span>';}).join(""):'<p class="sub">暂无常错词。</p>')+'</div>'+
- '<div class="card"><h3 style="margin-top:0">发音说明</h3><p class="sub">本地版没有预录音频，发音用这台手机/浏览器自带的英文语音（慢速）。不同手机声音略有不同；如果完全没声音，请检查媒体音量，或在手机设置里安装英文语音包。</p></div>'+
- '<div class="card"><h3 style="margin-top:0">重置学习进度</h3><p class="sub">家长长按下面按钮 1.2 秒，再答算术题并二次确认。积分、已学、常错词、打卡会清掉找不回来，年龄和皮肤恢复默认。</p>'+
+ '<div class="card"><h3 style="margin-top:0">发音说明</h3><p class="sub">发音用手机自带英文语音（慢速），不同手机声音略有不同；没声音请检查媒体音量或安装英文语音包。</p></div>'+
+ '<div class="card"><h3 style="margin-top:0">重置进度</h3><p class="sub">家长长按 1.2 秒，再答算术题并二次确认。贴纸、已学、常错词、打卡会清掉找不回来，年龄和皮肤恢复默认。</p>'+
  '<button class="bigbtn alt" id="resetBtn">长按重置（家长）</button><div id="resetArea"></div></div>');
  var btn=$("resetBtn"),timer=null;
  btn.addEventListener("pointerdown",function(){timer=setTimeout(resetGate,1200);});
  ["pointerup","pointerleave","pointercancel"].forEach(function(ev){
   btn.addEventListener(ev,function(){if(timer)clearTimeout(timer);});});}
-function resetGate(){var a=3+Math.floor(Math.random()*7),b=2+Math.floor(Math.random()*8);
- window._ans=a+b;
+function resetGate(){var a=3+Math.floor(Math.random()*7),b=2+Math.floor(Math.random()*8);window._ans=a+b;
  $("resetArea").innerHTML='<p class="sub">家长验证：'+a+" + "+b+' = ?</p>'+
- '<input type="number" id="ans" inputmode="numeric"> <button class="btn" onclick="resetCheck()">确认</button>'+
- '<div class="feedback" id="rfb"></div>';}
-function resetCheck(){if(parseInt($("ans").value,10)!==window._ans){
-  $("rfb").textContent="答案不对，再想想。";return;}
- $("resetArea").innerHTML='<p class="sub"><b>真的要清空全部学习进度吗？清掉找不回来。</b></p>'+
+ '<input type="number" id="ans" inputmode="numeric"> <button class="btn" onclick="resetCheck()">确认</button><div class="feedback" id="rfb"></div>';}
+function resetCheck(){if(parseInt($("ans").value,10)!==window._ans){$("rfb").textContent="答案不对，再想想。";return;}
+ $("resetArea").innerHTML='<p class="sub"><b>真的要清空全部进度吗？清掉找不回来。</b></p>'+
  '<button class="btn" onclick="doReset()">是的，清空</button><button class="btn" onclick="showParent()">不清空</button>';}
-function doReset(){try{localStorage.removeItem(KEY);}catch(e){}S=load();applySkin();showWelcome();}
+function doReset(){try{localStorage.removeItem(KEY);}catch(e){}S=load();S.age=null;applySkin();showWelcome();}
 
-/* ---------- 启动 ---------- */
 applySkin();
 if(S.age){markDay();showHome();}else showWelcome();
+</script>
+<style>
+.petbar{height:16px;background:#0002;border-radius:99px;overflow:hidden}.petbar i{display:block;height:100%;background:linear-gradient(90deg,#ffb347,#ff7b54);border-radius:99px;transition:width .5s}
+.petrow{display:flex;align-items:center;gap:8px;margin:6px 0;font-weight:700}.petrow .petbar{flex:1}
+.greenfox{filter:hue-rotate(80deg) saturate(2)}
+@keyframes wiggle{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(6deg) scale(1.12)}}
+.wiggle{animation:wiggle .5s ease-in-out 4}
+@keyframes bounceBig{0%,100%{transform:translateY(0)}50%{transform:translateY(-26px)}}
+.bounceBig{animation:bounceBig .6s ease-in-out infinite}
+.taskcard{background:linear-gradient(135deg,#fff3c4,#ffe0ec);border:3px dashed #ff9f43;border-radius:20px;padding:18px;margin:14px 0}
+.chest{font-size:110px;background:none;border:none;cursor:pointer}
+</style>
+<script>
+/* ===== 玩法核心重做：养宠物+故事选择+猜词+TPR/节奏+开店复习+生活任务 ===== */
+(function(){
+function ensure(){if(!S.pet)S.pet={food:70,happy:70,energy:80,last:Date.now()};
+ if(S.foodTokens==null)S.foodTokens=2;if(S.lifeStickers==null)S.lifeStickers=0;
+ var hrs=(Date.now()-S.pet.last)/3600000;
+ if(hrs>0.05){S.pet.food=Math.max(10,S.pet.food-hrs*4);S.pet.happy=Math.max(10,S.pet.happy-hrs*3);
+  S.pet.energy=Math.max(10,Math.min(100,S.pet.energy-hrs*2.5));S.pet.last=Date.now();save();}}
+ensure();
+var AC=null;
+function beep(f,d,type){try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();
+ var o=AC.createOscillator(),g=AC.createGain();o.type=type||"sine";o.frequency.value=f;
+ g.gain.setValueAtTime(.25,AC.currentTime);g.gain.exponentialRampToValueAtTime(.01,AC.currentTime+(d||.18));
+ o.connect(g);g.connect(AC.destination);o.start();o.stop(AC.currentTime+(d||.18));}catch(e){}}
+function clap(){beep(900,.07,"square");setTimeout(function(){beep(1200,.07,"square");},60);}
+function burp(){beep(160,.3,"sawtooth");setTimeout(function(){beep(110,.35,"sawtooth");},160);}
+window._beep=beep;window._clap=clap;
+function petMood(){ensure();var p=S.pet;
+ if(p.food<35)return["😋","肚子咕咕叫，好饿呀，喂我吃东西吧！"];
+ if(p.energy<35)return["🥱","好困呀，唱首歌哄我睡觉吧"];
+ if(p.happy<40)return["🥺","有点无聊，陪我玩一会儿吧"];
+ return["🥰","吃饱啦，开心！我们去冒险吧"];}
+window.petCare=function(kind){ensure();var p=S.pet;
+ if(kind==="feed"){if(S.foodTokens<=0){alert("没有食物啦！去闯关学新词，就能得到食物🍎");return;}
+  S.foodTokens--;p.food=Math.min(100,p.food+30);p.happy=Math.min(100,p.happy+8);speak("Yummy! Thank you!");}
+ if(kind==="play"){p.happy=Math.min(100,p.happy+25);p.energy=Math.max(5,p.energy-8);speak("Let's play! Ha ha!");clap();}
+ if(kind==="sleep"){p.energy=Math.min(100,p.energy+35);p.happy=Math.min(100,p.happy+5);speak("Good night. Sweet dreams.");}
+ p.last=Date.now();save();showHome();confetti();};
+var origHome=showHome;
+window.showHome=function(){ensure();origHome();
+ var mood=petMood(),p=S.pet,app=$("app");if(!app)return;
+ var div=document.createElement("div");div.className="card";
+ div.innerHTML='<h2 style="margin:4px 0">🦊 我的小狐狸 '+mood[0]+'</h2><p class="sub">'+mood[1]+'</p>'+
+ '<div class="petrow">🍎 肚子<div class="petbar"><i style="width:'+p.food+'%"></i></div></div>'+
+ '<div class="petrow">😊 开心<div class="petbar"><i style="width:'+p.happy+'%"></i></div></div>'+
+ '<div class="petrow">⚡ 精神<div class="petbar"><i style="width:'+p.energy+'%"></i></div></div>'+
+ '<button class="btn" onclick="petCare(\'feed\')">🍎 喂它吃（食物×'+S.foodTokens+'）</button>'+
+ '<button class="btn" onclick="petCare(\'play\')">🎈 陪它玩</button>'+
+ '<button class="btn" onclick="petCare(\'sleep\')">🌙 唱歌哄睡</button>'+
+ '<p class="small">学新词得食物🍎，过关它更开心。状态会随时间慢慢变化，记得回来看它。生活任务大贴纸×'+S.lifeStickers+'</p>';
+ var h=app.querySelector("h1");if(h&&h.parentNode)h.parentNode.insertBefore(div,h.nextSibling);else app.insertBefore(div,app.firstChild);};
+/* 学词得食物 */
+var origTap=tapFeed;
+window.tapFeed=function(i){var before=G.tapped&&G.tapped[i];origTap(i);
+ if(!before){S.foodTokens=(S.foodTokens||0)+1;save();flyStar("🍎");}};
+/* 故事选择：选什么学什么 */
+var origStart=startLevel;
+window.startLevel=function(idx){origStart(idx);
+ var opts=shuffle(G.words).slice(0,2);G.choiceOpts=opts;
+ var speech=document.querySelector(".speech");
+ if(speech){var d=document.createElement("div");
+  d.innerHTML='<p><b>🤔 小狐狸先去哪儿？你来选！</b></p>'+
+  opts.map(function(w,i){return '<button class="btn" style="font-size:22px;padding:14px 18px" onclick="pickChoice('+i+')">'+w[4]+' '+esc(w[0])+'</button>';}).join("");
+  speech.appendChild(d);}};
+window.pickChoice=function(i){var w=G.choiceOpts[i];G.choice=w;
+ G.words=[w].concat(G.words.filter(function(x){return x[0]!==w[0];}));
+ speak(w[3]);confetti();foxReact("good");
+ var b=document.querySelector(".bigbtn");if(b)b.textContent="去找 "+w[4]+" "+w[0]+"！出发 ▶";};
+/* 听懂=先猜后揭晓，点错变搞笑 */
+window.stepListen=function(){G.queue=shuffle(G.words.map(function(w){return{t:G.lv.theme,w:w};}));G.done=0;guessNext();};
+function guessNext(){if(!G.queue.length){bodyOrChant();return;}
+ G.cur=G.queue[0];G.locked=false;
+ var pool=G.lv.theme.words.filter(function(w){return w[0]!==G.cur.w[0];});
+ var nOpt=S.age==="6-7"?4:3;
+ G.opts=shuffle([G.cur.w].concat(shuffle(pool).slice(0,nOpt-1)));
+ render(stageHead("🙈 先猜一猜！",35)+
+ '<div class="speech center">小狐狸把东西藏起来啦！听声音，先在心里猜，再点开看看猜对没？<br>'+
+ '<button class="btn" onclick="speak(G.cur.w[0])">🔊 再听一次</button></div>'+
+ '<div class="feedback" id="fb"></div><div class="grid">'+
+ G.opts.map(function(w,i){return '<button class="opt" id="opt'+i+'" onclick="guessPick('+i+')"><div class="em">❓</div><div class="m">点开看看</div></button>';}).join("")+'</div>');
+ speak(G.cur.w[0]);}
+window.guessPick=function(i){if(!G||G.locked)return;var w=G.opts[i],cur=G.cur,k=wkey(cur.t,cur.w);
+ var el=$("opt"+i);el.innerHTML='<div class="em">'+w[4]+'</div><div class="m">'+esc(w[0])+'</div>';
+ if(w[0]===cur.w[0]){G.locked=true;el.classList.add("done","pop");foxReact("good");flyStar("⭐");clap();
+  $("fb").textContent="🎉 猜对啦！"+cur.w[0]+" "+cur.w[1];
+  S.right[k]=(S.right[k]||0)+1;S.seen[k]=1;award("listen/"+k,10);save();speak(cur.w[0]+". Great!");
+  G.queue.shift();G.done++;setTimeout(guessNext,1150);}
+ else{el.classList.add("bad");S.wrong[k]=(S.wrong[k]||0)+1;save();burp();
+  var f=$("fox");if(f){f.classList.add("greenfox","wiggle");}
+  $("fb").textContent="😂 哎呀！这是 "+w[0]+"，小狐狸吃错啦变绿了还打嗝！它想要的是……再听一次";
+  speak("Oops! Try again. "+cur.w[0]);
+  setTimeout(function(){if(f)f.classList.remove("greenfox","wiggle");},1600);}};
+/* 身体指令TPR / 儿歌节奏拍 轮换 */
+var TPR=[["Touch your nose!","摸摸你的鼻子👃","👃"],["Jump! Jump!","跳一跳！","🦘"],
+["Clap your hands!","拍拍手👏","👏"],["Touch your head!","摸摸头","🙆"],
+["Turn around!","转个圈","🌀"],["Stomp your feet!","跺跺脚","🦶"],
+["Wave your hand!","挥挥手，Hello!","👋"],["Touch your ears!","摸摸耳朵","👂"]];
+function bodyOrChant(){if(G.lv.idx%2===0)tprStep(0);else chantStep();}
+function tprStep(n){var cmds=shuffle(TPR).slice(0,3);G.tpr=cmds;G.tprI=0;tprNext();}
+function tprNext(){if(G.tprI>=G.tpr.length){stepRead();return;}
+ var c=G.tpr[G.tprI];
+ render(stageHead("🏃 动起来！",45)+
+ '<div class="center"><div style="font-size:110px" class="bounceBig">'+c[2]+'</div>'+
+ '<div style="font-size:34px;font-weight:800">'+esc(c[0])+'</div><p class="sub">'+c[1]+'</p>'+
+ '<button class="btn" onclick="speak(G.tpr[G.tprI][0])">🔊 再听一次</button>'+
+ '<button class="bigbtn" onclick="tprDone()">✅ 我做完啦！</button>'+
+ '<button class="btn" onclick="tprDone()">家长确认：他做对了</button></div>');
+ speak(c[0]);}
+window.tprDone=function(){clap();confetti();speak("Great job!");G.tprI++;setTimeout(tprNext,800);};
+function chantStep(){G.chantI=0;
+ render(stageHead("🥁 节奏拍拍拍",45)+
+ '<div class="speech center">跟着拍子，拍屏幕读单词！<br><b id="chantWord" style="font-size:36px"></b><div class="sub" id="chantCn"></div></div>'+
+ '<div class="center"><button class="chest" id="drum" onclick="chantTap()">🥁</button>'+
+ '<p class="sub" id="chantFb">点大鼓开始，拍一下读一个词</p></div>');
+ chantShow();}
+function chantShow(){var w=G.words[G.chantI%G.words.length];
+ var a=$("chantWord"),b=$("chantCn");if(a)a.textContent=w[4]+" "+w[0];if(b)b.textContent=w[1];}
+window.chantTap=function(){clap();var w=G.words[G.chantI%G.words.length];
+ speak(w[0]);flyStar("🎵");G.chantI++;chantShow();
+ var fb=$("chantFb");if(fb)fb.textContent="拍了 "+G.chantI+" 下 / "+(G.words.length*2)+" 下，跟着读出来！";
+ if(G.chantI>=G.words.length*2){confetti();speak("Great job!");
+  if(fb)fb.textContent="🎉 节奏超棒！";setTimeout(stepRead,1000);}};
+/* 说出来之后：开小店招待旧词客人（间隔重复）→生活任务→宝箱→过关 */
+var origMini=miniGame;
+window.miniGame=function(){if(G.review){origMini();return;}shopStep();};
+function oldWords(){var out=[];themes().forEach(function(t){if(t.id===G.lv.theme.id)return;
+ t.words.forEach(function(w){if(S.seen[wkey(t,w)])out.push({t:t,w:w});});});return shuffle(out);}
+function shopStep(){var olds=oldWords();
+ if(!olds.length){lifeTask();return;}
+ G.shop=olds.slice(0,2);G.shopI=0;shopNext();}
+var GUESTS=["🐰","🐼","🐶","🐱","🦁","🐷"];
+function shopNext(){if(G.shopI>=G.shop.length){lifeTask();return;}
+ G.cur=G.shop[G.shopI];G.locked=false;
+ var pool=G.cur.t.words.filter(function(w){return w[0]!==G.cur.w[0];});
+ G.opts=shuffle([G.cur.w].concat(shuffle(pool).slice(0,2)));
+ var guest=GUESTS[(G.lv.idx+G.shopI)%GUESTS.length];
+ render(stageHead("🏪 小狐狸的店开张啦",85)+
+ '<div class="center"><div style="font-size:90px" class="pop">'+guest+'</div>'+
+ '<div class="speech">客人来啦！它想要 <b>'+esc(G.cur.w[0])+'</b>，快拿给它（答对奖励翻倍⭐⭐）<br>'+
+ '<button class="btn" onclick="speak(G.cur.w[0])">🔊 再听一次</button></div></div>'+
+ '<div class="feedback" id="fb"></div><div class="grid">'+
+ G.opts.map(function(w,i){return '<button class="opt" id="opt'+i+'" onclick="shopPick('+i+')"><div class="em">'+w[4]+'</div></button>';}).join("")+'</div>');
+ speak("Hello! I want "+G.cur.w[0]+".");}
+window.shopPick=function(i){if(!G||G.locked)return;var w=G.opts[i],cur=G.cur,k=wkey(cur.t,cur.w);
+ if(w[0]===cur.w[0]){G.locked=true;$("opt"+i).classList.add("done","pop");confetti();clap();
+  $("fb").textContent="🎉 客人好开心！"+cur.w[0]+" 还记得，奖励翻倍！";
+  S.right[k]=(S.right[k]||0)+1;S.points+=20;save();speak(cur.w[0]+". Thank you!");
+  G.shopI++;setTimeout(shopNext,1200);}
+ else{$("opt"+i).classList.add("bad");burp();var f=$("fox");if(f)f.classList.add("wiggle");
+  $("fb").textContent="😂 客人摇摇头：不是这个哦，再听一次";
+  speak("Try again. I want "+cur.w[0]);}};
+/* 真实生活任务卡 */
+function lifeTask(){var w=(G.choice||G.words[0]);
+ var tasks={"apple":"去冰箱找一个苹果🍎，大声说 apple！","banana":"找一根香蕉🍌，大声说 banana！",
+ "mom":"跑去跟妈妈说：I love you, Mom!","dad":"跑去跟爸爸说：Hello, Dad!",
+ "water":"倒一杯水🥛，说 I want water.","book":"找一本书📖，说 This is my book.",
+ "cat":"学小猫叫，再说 cat!","dog":"学小狗叫，再说 dog!"};
+ var txt=tasks[w[0]]||("在家里找一找「"+w[1]+"」"+w[4]+"，指着它大声说 "+w[0]+"！");
+ G.taskWord=w;
+ render(stageHead("🏠 生活小任务",92)+
+ '<div class="taskcard center"><div style="font-size:80px">🎫</div><h2>把英语带回家！</h2>'+
+ '<p style="font-size:22px;font-weight:700">'+txt+'</p>'+
+ '<button class="btn" onclick="speak(G.taskWord[3])">🔊 听一听怎么说</button>'+
+ '<button class="bigbtn" onclick="taskDone()">👨‍👩‍👧 家长确认：完成啦，得大贴纸</button>'+
+ '<button class="btn" onclick="chestStep()">等会儿再做，先过关</button></div>');
+ speak(w[3]);}
+window.taskDone=function(){S.lifeStickers=(S.lifeStickers||0)+1;
+ S.pet.happy=Math.min(100,S.pet.happy+15);save();confetti();clap();speak("Great job!");
+ chestStep();};
+/* 惊喜宝箱+隐藏彩蛋词 */
+function chestStep(){if(Math.random()<0.35){origDone();return;}
+ var eggs=[["rainbow","彩虹","🌈"],["star","星星","⭐"],["love","爱","❤️"],["friend","朋友","🤝"]];
+ G.egg=eggs[Math.floor(Math.random()*eggs.length)];
+ render(stageHead("🎁 惊喜宝箱",96)+
+ '<div class="center"><p class="sub">路上捡到一个宝箱，点开看看！</p>'+
+ '<button class="chest wiggle" onclick="openChest()">🎁</button><div id="chestOut"></div></div>');}
+window.openChest=function(){var e=G.egg;confetti();clap();speak(e[0]+"! Great!");
+ $("chestOut").innerHTML='<div style="font-size:90px" class="pop">'+e[2]+'</div>'+
+ '<p style="font-size:26px;font-weight:800">隐藏词：'+e[0]+'（'+e[1]+'）</p>'+
+ '<button class="bigbtn" onclick="origDoneGo()">太棒啦，过关！🎉</button>';};
+var origDone=gameDone;
+window.origDoneGo=function(){origDone();};
+/* 过关时小狐狸更开心，结局跟选择有关 */
+window.gameDone=function(){ensure();S.pet.happy=Math.min(100,S.pet.happy+20);
+ S.pet.energy=Math.max(5,S.pet.energy-10);S.pet.last=Date.now();save();origDone();};
+})();
+</script>
+<script>
+/* ===== 小狐狸中文语音：开场讲故事+环节出题+夸奖鼓励 ===== */
+(function(){
+if(S.foxVoice==null)S.foxVoice=true;
+var zhVoice=null;
+function pickZh(){if(!("speechSynthesis" in window))return;var vs=[];
+ try{vs=speechSynthesis.getVoices()||[];}catch(e){}
+ zhVoice=vs.filter(function(v){return /^zh/i.test(v.lang||"");})[0]||null;}
+pickZh();
+if("speechSynthesis" in window){try{speechSynthesis.addEventListener("voiceschanged",pickZh);}catch(e){}}
+function bubble(txt){var b=document.querySelector(".speech");
+ if(b){var d=document.getElementById("foxBubble");
+  if(!d){d=document.createElement("div");d.id="foxBubble";
+   d.style.cssText="background:#fff;border:2px solid #ffb347;border-radius:16px;padding:10px 14px;margin:10px 0;font-weight:700";
+   b.insertBefore(d,b.firstChild);}
+  d.textContent="🦊 "+txt;}}
+window.foxSay=function(txt){bubble(txt);
+ if(!S.foxVoice||!("speechSynthesis" in window))return;
+ pickZh();var u=new SpeechSynthesisUtterance(txt);u.lang="zh-CN";
+ if(zhVoice)u.voice=zhVoice;u.rate=1.02;u.pitch=1.25;u.volume=1;
+ window._foxU=u;try{speechSynthesis.speak(u);}catch(e){}};
+window.toggleFoxVoice=function(){S.foxVoice=!S.foxVoice;save();
+ if(!S.foxVoice&&"speechSynthesis" in window)try{speechSynthesis.cancel();}catch(e){}
+ showHome();};
+/* 首页加开关 */
+var prevHome=showHome;
+window.showHome=function(){prevHome();var app=$("app");if(!app)return;
+ var btn=document.createElement("button");btn.className="btn";
+ btn.textContent=S.foxVoice?"🦊 小狐狸说话：开（点我关）":"🦊 小狐狸说话：关（点我开）";
+ btn.onclick=function(){toggleFoxVoice();};
+ var card=app.querySelector(".card");if(card)card.appendChild(btn);};
+/* 关卡开场中文讲故事（在点击链内：startLevel由按钮点击调用） */
+var prevStart=startLevel;
+window.startLevel=function(idx){prevStart(idx);
+ foxSay(G.lv.intro+"。我们一起学 "+G.words.map(function(w){return w[1];}).join("、")+"，好不好？");};
+/* 各环节中文引导：包装原函数，渲染后说中文（仍在点击链内） */
+function wrap(name,msg){var orig=window[name];if(!orig)return;
+ window[name]=function(){var r=orig.apply(this,arguments);
+  foxSay(typeof msg==="function"?msg():msg);return r;};}
+wrap("stepFeed","点一点图片，听听它们用英语怎么说，喂给我吧！");
+wrap("stepListen","我把东西藏起来啦，听一听，猜猜是哪个？");
+wrap("stepRead",function(){return S.age==="6-7"?"看看图片，哪个是它的英文名字？":"看看图片，找找它的英文名字！";});
+wrap("stepSpeak","跟我一起大声说出来，说完点我读好啦！");
+wrap("miniGame","开店啦！客人想要什么，听一听拿给它！");
+/* 答对夸奖/点错鼓励：包装判定函数后根据结果说 */
+var PRAISE=["太棒啦，你真聪明！","哇，答对啦！","好厉害呀！","就是它，你太棒了！"];
+var CHEER=["没关系，再试一次，你可以的！","差一点点，再听一听！","别灰心，我陪你一起找！"];
+function pick(a){return a[Math.floor(Math.random()*a.length)];}
+function wrapJudge(name,check){var orig=window[name];if(!orig)return;
+ window[name]=function(i){var before=G&&G.queue?G.queue.length:null;
+  var r=orig.apply(this,arguments);
+  var ok=check?check(i,before):true;
+  foxSay(ok?pick(PRAISE):pick(CHEER));return r;};}
+wrapJudge("guessPick",function(i){return G.opts&&G.cur&&G.opts[i]&&G.opts[i][0]===G.cur.w[0];});
+wrapJudge("shopPick",function(i){return G.opts&&G.cur&&G.opts[i]&&G.opts[i][0]===G.cur.w[0];});
+wrapJudge("readPick",function(i){return G.cur&&((G.kind==="choice"&&G.opts[i]&&G.opts[i][0]===G.cur.w[0])||(G.kind!=="choice"&&G.opts[i]===G.cur.w[0][G.pos]));});
+wrapJudge("tprDone",function(){return true;});
+wrapJudge("taskDone",function(){return true;});
+})();
 </script>
 </body>
 </html>
