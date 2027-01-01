@@ -1,0 +1,47 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>小然锁脸质检与姿势库</title>
+<style>body{font-family:system-ui,sans-serif;max-width:720px;margin:20px auto;padding:0 16px;line-height:1.6}
+select,button,textarea{width:100%;padding:10px;margin:6px 0;font-size:16px}label{display:block;margin:4px 0}
+textarea{height:220px}</style></head><body>
+<h2>小然锁脸质检与姿势库</h2>
+<p>用法：每张图只用原始锁脸参考图作身份参考，禁止拿生成图连环作参考。选姿势/单品/场景生成提示词，出图后逐项质检，任一脸部项不过就重出。</p>
+<label>姿势<select id="pose"></select></label>
+<label>单品<select id="outfit"></select></label>
+<label>场景<select id="scene"></select></label>
+<button onclick="gen()">生成出图提示词</button>
+<textarea id="out" readonly></textarea>
+<button onclick="copyOut()">复制</button>
+<h3>出图后质检（逐张比对锁脸图）</h3>
+<div id="checks"></div>
+<button onclick="qc()">出质检结论</button>
+<p id="verdict"></p>
+<script>
+const POSES=["门框前景三分线站姿,人物占高80%","镜框前景侧身回头","窗边侧光S曲线站姿","走路抓拍撩发","俯拍全身不露脸","背影回头半露脸","坐姿翘腿朋友随手拍","手扶护栏侧身","奶茶店门口站姿","地铁站台等车抓拍","夜市摊前回头","商场扶梯旁站姿"];
+const OUTFITS=["粉色露肩蕾丝蝴蝶结上衣+低腰百褶裙+过膝白袜+玛丽珍","黑挂脖蕾丝蝴蝶结裙+过膝白袜+玛丽珍","条纹露肩针织+黑短裤+过膝袜","缎面吊带中长裙+细带凉鞋","白衬衫+黑短裤+过膝袜","灰色修身针织连衣裙","学院针织+百褶裙+过膝袜","红T+灰短裤+白过膝袜"];
+const SCENES=["普通街道傍晚,电动车路人入镜","商场中庭","夜市步行街","火锅饭馆门口","奶茶店窗边","地铁站","大学城小吃街","音乐节外场","游乐园入口","老街店铺前"];
+const CHECKS=["脸与锁脸图一致(眼型/卧蚕/腮红/水光唇/脸颊小痣)","发型一致(浅棕刘海低侧发髻)","没用生成图连环作参考","3:4竖图1080x1440","真实场景有杂物/路人,无影棚精修感","皮肤纹理碎发褶皱自然","甜+性感同时成立,有设计看点","与抖音深色木墙素材不重合"];
+function fill(id,arr){const s=document.getElementById(id);arr.forEach(v=>{const o=document.createElement('option');o.textContent=v;s.appendChild(o)})}
+fill('pose',POSES);fill('outfit',OUTFITS);fill('scene',SCENES);
+const box=document.getElementById('checks');
+CHECKS.forEach((c,i)=>{const l=document.createElement('label');l.innerHTML='<input type="checkbox" id="c'+i+'"> '+c;box.appendChild(l)});
+function gen(){
+ const p=document.getElementById('pose').value,o=document.getElementById('outfit').value,s=document.getElementById('scene').value;
+ const combos=POSES.length*OUTFITS.length*SCENES.length;
+ document.getElementById('out').value=
+`Identity and makeup lock: exactly same face as the first reference image, same makeup, do not change identity. Use only the original face-lock reference, never a generated image as reference.
+Outfit: ${o}
+Pose/camera: ${p}, camera height 0.9-1.2m slight low angle, 28-35mm phone look, foreground frame for depth
+Scene: ${s}, real life clutter and passersby, friend's candid phone photo, skin texture, flyaway hair, fabric wrinkles, slight noise, no studio retouch
+Aspect ratio 3:4, 1080x1440. Sweet + sexy styling, one design focal point.
+（组合数 ${combos}，AI虚拟人物小然，发布勾AI标识）`;
+}
+function qc(){
+ const vals=CHECKS.map((_,i)=>document.getElementById('c'+i).checked);
+ const faceOk=vals[0]&&vals[1]&&vals[2];
+ const score=vals.filter(Boolean).length;
+ document.getElementById('verdict').textContent=!faceOk?`结论：不用，重出（脸部项未过，${score}/8）`:(score===8?`结论：通过，可发布（8/8）`:`结论：脸过关但有瑕疵项，修完再发（${score}/8）`);
+}
+function copyOut(){const t=document.getElementById('out');t.select();if(navigator.clipboard)navigator.clipboard.writeText(t.value)}
+gen();
+</script></body></html>
