@@ -1,0 +1,27 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>真人视频复刻提示词模板包</title><style>body{font-family:system-ui,sans-serif;max-width:760px;margin:20px auto;padding:0 16px;line-height:1.6}select,button{width:100%;padding:12px;margin:6px 0 14px;font-size:16px}button{background:#111;color:#fff;border:0;border-radius:10px}pre{white-space:pre-wrap;background:#f4f4f4;padding:14px;border-radius:10px}.warn{background:#fff3cd;padding:12px;border-radius:10px}</style></head><body>
+<h1>真人视频复刻提示词模板包</h1>
+<p>图定人，字只写变化量。先出首帧样图确认，再图生视频；一条只做一个动作链。</p>
+<label>动作链</label><select id="act">
+<option value="侧身站定，小角度（≤30度）转头看镜头，浅笑后收住">侧身小角度转头</option>
+<option value="原地小幅摆胯，手扶裙摆一角，视线先看侧下方再抬眼">原地摆胯</option>
+<option value="近景先看侧下方，再抬眼浅笑，手指轻触脸颊一次后放下">近景抬眼</option>
+<option value="对镜站定，轻转身看一眼裙摆再转回，手机不完全挡脸">对镜看裙摆</option></select>
+<label>极简背景</label><select id="bg"><option>石纹墙</option><option>瓷砖墙</option><option>深色纯墙</option><option>门框边室内墙</option></select>
+<label>单品（面料写清）</label><select id="cloth">
+<option>浅灰绞花针织连衣裙，针织纹理和褶皱清楚</option>
+<option>奶油白一字肩针织上衣+蕾丝蛋糕短裙，蕾丝边清楚</option>
+<option>黑挂脖蕾丝裙，蕾丝和蝴蝶结清楚</option>
+<option>雾灰毛茸短外套+灰百褶裙，毛绒和百褶清楚</option></select>
+<label>镜头</label><select id="cam"><option>完全固定机位</option><option>缓慢匀速推近，一个方向一个速度</option><option>小角度环绕，一个方向一个速度</option></select>
+<label>时长</label><select id="dur"><option>6</option><option selected>7</option><option>8.5</option></select>
+<button onclick="gen()">生成模板</button><pre id="out">点生成</pre>
+<div class="warn"><b>验收：</b>逐帧查中段背景参照物、人物位置、头发衣纹；一帧卡顿/背景瞬移/脸跑偏，整条重生成。发布勾 AI 标识，音乐走平台曲库同款。</div>
+<script>
+function gen(){
+ var a=document.getElementById('act').value,b=document.getElementById('bg').value,
+ c=document.getElementById('cloth').value,m=document.getElementById('cam').value,d=document.getElementById('dur').value;
+ var t='【1 首帧样图，先确认再生成视频】\n9:16竖屏，720x1280。只用原始锁脸参考图作身份参考，exactly same face、同一妆容，禁止拿生成图连环作参考。人物原地站定，'+b+'极简背景，穿'+c+'。朋友手机随手拍：皮肤纹理、碎发、衣物褶皱、轻微噪点，不精修。\n\n【2 视频提示词，图已定人，只写变化量】\n时长'+d+'秒，24fps。开场已在动作中：'+a+'。一个动作链做完即停在完成态，不走位、不180度回头、手势不出身体两侧。表情分段：眼珠先动→眼皮跟上→头部小角度跟随→嘴角最后浅笑，笑容有起有落，不恒定保持。镜头：'+m+'，动镜头不动人。背景参照物全程不动，头发和衣摆晚于身体半拍小幅摆动。\n\n【3 禁止项】\n禁止换脸/妆容变淡、禁止背景跳变和人物瞬移、禁止中段卡顿冻结、禁止多余人物和多余手、禁止文字水印、禁止影棚精修感。\n\n【4 配乐与发布】\n无声母版交付；发布时在平台曲库跟热门甜歌同款，弱段对齐抬眼/转头，勾选AI生成标识。';
+ document.getElementById('out').textContent=t; return t;
+}
+</script></body></html>
